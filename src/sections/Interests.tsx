@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { InterestCard } from "../components/InterestCard";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
@@ -8,27 +9,33 @@ export function Interests() {
   return (
     <section id="interests" className="border-t border-line py-20 md:py-28" aria-labelledby="interests-title">
       <div className="container-page">
-        <SectionHeading
-          index="04"
-          eyebrow="Areas of Interest"
-          title="Where My Curiosity Is Heading"
-          intro="The technologies, disciplines, and ideas I'm exploring as I grow as an engineer."
-          id="interests-title"
-        />
-
-        <Reveal>
-          <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Status legend">
-            <li className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-fg" aria-hidden="true" /> Building
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full border border-fg" aria-hidden="true" /> Practicing
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full border border-dashed border-fg" aria-hidden="true" /> Exploring
-            </li>
-          </ul>
-        </Reveal>
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <SectionHeading
+            index="04"
+            eyebrow="Areas of Interest"
+            title="Where My Curiosity Is Heading"
+            intro="The technologies, disciplines, and ideas I'm exploring as I grow as an engineer."
+            id="interests-title"
+            className="mb-0"
+          />
+          <Reveal delay={120}>
+            <ul
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-surface-2/60 px-4 py-3 font-mono text-xs text-muted"
+              style={{ "--c": "var(--accent)" } as CSSProperties}
+              aria-label="Status legend"
+            >
+              <li className="flex items-center gap-2">
+                <span className="st-building inline-block h-[9px] w-[9px] rounded-full" aria-hidden="true" /> Building
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="st-practicing inline-block h-[9px] w-[9px] rounded-full" aria-hidden="true" /> Practicing
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="st-exploring inline-block h-[9px] w-[9px] rounded-full" aria-hidden="true" /> Exploring
+              </li>
+            </ul>
+          </Reveal>
+        </div>
 
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {interests.map((item, i) => (

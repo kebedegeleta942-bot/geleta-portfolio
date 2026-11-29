@@ -22,7 +22,7 @@ const highlights = [
 
 export function About() {
   return (
-    <section id="about" className="py-20 md:py-28" aria-labelledby="about-title">
+    <section id="about" className="overflow-x-clip py-20 md:py-28" aria-labelledby="about-title">
       <div className="container-page">
         <SectionHeading index="01" eyebrow="About" title="Beyond Code. Focused on Solutions." id="about-title" />
 

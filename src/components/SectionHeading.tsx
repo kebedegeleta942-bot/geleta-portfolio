@@ -6,11 +6,13 @@ interface Props {
   title: string;
   intro?: string;
   id?: string;
+  /** Spacing below the heading. Defaults to mb-12. */
+  className?: string;
 }
 
-export function SectionHeading({ index, eyebrow, title, intro, id }: Props) {
+export function SectionHeading({ index, eyebrow, title, intro, id, className = "mb-12" }: Props) {
   return (
-    <Reveal className="mb-12 max-w-2xl">
+    <Reveal className={`${className} max-w-2xl`}>
       <p className="eyebrow mb-4">
         <span className="text-muted">{index}</span> <span aria-hidden="true">/</span> {eyebrow}
       </p>

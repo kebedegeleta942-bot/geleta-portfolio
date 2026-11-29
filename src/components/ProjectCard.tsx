@@ -23,14 +23,17 @@ export function ProjectCard({ project, index, onOpen }: Props) {
         }}
       >
         <div className="aspect-[2/1] overflow-hidden border-b" style={{ borderColor: `color-mix(in srgb, ${c} 30%, var(--line))` }}>
-          <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
+          <div
+            className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+            style={{ background: project.images[0]?.fit === "contain" ? "#05100d" : undefined }}
+          >
             {project.images[0] ? (
               <img
                 src={project.images[0].src}
                 alt={project.images[0].alt}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top"
+                className={`h-full w-full ${project.images[0].fit === "contain" ? "object-contain" : "object-cover object-top"}`}
               />
             ) : (
               <CoverArt variant={project.cover} />

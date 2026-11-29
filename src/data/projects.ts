@@ -1,4 +1,6 @@
 import { oromiaImages } from "./oromiaImages";
+import { ethioImages } from "./ethioImages";
+import { hubImages } from "./hubImages";
 
 export type ProjectStatus = "deployed" | "concept" | "in-progress";
 
@@ -19,6 +21,8 @@ export interface ProjectImage {
   /** Pixel size, used to reserve space and avoid layout shift. */
   width?: number;
   height?: number;
+  /** Card cover only: "contain" shows the whole image (letterboxed) instead of cropping it. */
+  fit?: "cover" | "contain";
 }
 
 export interface Project {
@@ -110,8 +114,23 @@ export const projects: Project[] = [
       "Guidance for building practical technology skills",
     ],
     engineeringNotes: [],
-    // PLACEHOLDER: list the real stack once confirmed.
-    tech: ["[Add your tech stack]"],
+    tech: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Gemini API",
+      "Generative AI",
+      "LLMs",
+      "REST APIs",
+      "Git",
+      "GitHub",
+      "Docker",
+    ],
     techLabel: "Technologies",
     // REVIEW: set to "in-progress" or "deployed" if that is the truth.
     status: "concept",
@@ -121,7 +140,50 @@ export const projects: Project[] = [
     live: null,
     api: null,
     note: "The features above are the project's goals. Implemented functionality will be marked here once confirmed.",
-    images: [],
+    images: ethioImages,
+  },
+  {
+    id: "ethio-servicehub",
+    name: "Ethio ServiceHub",
+    summary:
+      "A digital service marketplace that connects customers with trusted, skilled service providers across Ethiopia, from electricians and plumbers to technicians, tutors and designers.",
+    problem:
+      "Finding reliable service professionals is slow and uncertain. Customers need a way to discover, compare and book trusted providers, and providers need a way to show their skills and grow their business.",
+    // PLACEHOLDER: replace with what you personally designed or built.
+    contribution: "[Add: what you personally designed or built on this project]",
+    // Taken from the project description. Confirm each one is implemented before publishing.
+    features: [
+      "Service discovery and provider comparison",
+      "Booking management",
+      "Customer reviews",
+      "Provider verification",
+      "Service tracking",
+      "Professional provider profiles and service request management",
+    ],
+    engineeringNotes: [],
+    tech: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "REST API",
+      "JWT",
+      "Git",
+      "GitHub",
+    ],
+    techLabel: "Technologies",
+    // REVIEW: set to "in-progress" or "deployed" if that is the truth.
+    status: "concept",
+    cover: "city",
+    color: "var(--c-amber)",
+    github: null,
+    live: null,
+    api: null,
+    note: "The screenshots use sample data. The features above come from the project description; implemented functionality will be marked here once confirmed.",
+    images: hubImages,
   },
   {
     id: "adama-city-digital-platform",

@@ -10,6 +10,8 @@ export interface Interest {
   icon: IconName;
   /** Card accent: a color token from styles/index.css. */
   color: string;
+  /** Large outlined word behind the card text, with its font size in px (sized for ~380px-wide cards). */
+  watermark: { text: string; size: number };
 }
 
 export const interests: Interest[] = [
@@ -20,6 +22,7 @@ export const interests: Interest[] = [
     stage: "Building",
     icon: "stack",
     color: "var(--accent)",
+    watermark: { text: "Full\nStack", size: 92 },
   },
   {
     title: "Software Engineering",
@@ -28,6 +31,7 @@ export const interests: Interest[] = [
     stage: "Practicing",
     icon: "workflow",
     color: "var(--c-sky)",
+    watermark: { text: "Engineer", size: 66 },
   },
   {
     title: "Artificial Intelligence",
@@ -36,6 +40,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "bot",
     color: "var(--c-violet)",
+    watermark: { text: "AI", size: 170 },
   },
   {
     title: "Machine Learning",
@@ -44,6 +49,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "network",
     color: "var(--c-cyan)",
+    watermark: { text: "ML", size: 170 },
   },
   {
     title: "Data Science",
@@ -52,6 +58,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "chart",
     color: "var(--c-amber)",
+    watermark: { text: "Data", size: 120 },
   },
   {
     title: "Digital Transformation",
@@ -60,6 +67,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "globe",
     color: "var(--c-rose)",
+    watermark: { text: "Digital", size: 74 },
   },
   {
     title: "Technology Innovation",
@@ -68,6 +76,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "bulb",
     color: "var(--accent)",
+    watermark: { text: "Innovate", size: 64 },
   },
   {
     title: "Cybersecurity",
@@ -76,6 +85,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "shield",
     color: "var(--c-rose)",
+    watermark: { text: "Secure", size: 84 },
   },
   {
     title: "Cloud Computing & DevOps",
@@ -84,6 +94,7 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "cloud",
     color: "var(--c-sky)",
+    watermark: { text: "Cloud", size: 110 },
   },
   {
     title: "Open-Source Development",
@@ -92,5 +103,24 @@ export const interests: Interest[] = [
     stage: "Exploring",
     icon: "branch",
     color: "var(--c-violet)",
+    watermark: { text: "Open", size: 120 },
+  },
+  {
+    title: "Quantum Computing",
+    description:
+      "Learning the fundamentals of quantum computing, including qubits, superposition and quantum algorithms, and how they could change what problems computers can solve.",
+    stage: "Exploring",
+    icon: "atom",
+    color: "var(--c-violet)",
+    watermark: { text: "Quantum", size: 64 },
+  },
+  {
+    title: "High-Performance Computing",
+    description:
+      "Understanding how parallel processing, efficient algorithms and powerful hardware are combined to solve large, demanding computational problems faster.",
+    stage: "Exploring",
+    icon: "cpu",
+    color: "var(--c-amber)",
+    watermark: { text: "HPC", size: 130 },
   },
 ];

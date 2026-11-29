@@ -54,8 +54,12 @@ export function Navbar({ theme, onToggleTheme }: Props) {
     >
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
         <a href="#home" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-bold tracking-tight">
-          <span className="font-mono text-accent" aria-hidden="true">
-            &lt;/&gt;
+          <span
+            className="flex h-9 w-9 items-center justify-center rounded-xl font-mono text-sm font-bold"
+            style={{ background: "linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, black))", color: "var(--accent-ink)" }}
+            aria-hidden="true"
+          >
+            {profile.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
           </span>
           {profile.name}
         </a>
@@ -75,14 +79,11 @@ export function Navbar({ theme, onToggleTheme }: Props) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href={resumeViewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost hidden sm:inline-flex"
-          >
-            <Icon name="file-text" size={16} /> View Resume
-          </a>
+          <span className="hidden sm:block">
+            <a href={resumeViewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost whitespace-nowrap">
+              <Icon name="file-text" size={16} /> View Resume
+            </a>
+          </span>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"

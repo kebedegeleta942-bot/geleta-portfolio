@@ -1,6 +1,7 @@
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { About } from "./sections/About";
+import { Certifications } from "./sections/Certifications";
 import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
 import { Interests } from "./sections/Interests";
@@ -29,6 +30,7 @@ export default function App() {
         <Interests />
         <Philosophy />
         <Learning />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

@@ -41,6 +41,8 @@ export interface Project {
   cover: CoverVariant;
   /** Card accent: any CSS color or token, e.g. "var(--accent)", "var(--c-sky)", "var(--c-violet)", "var(--c-amber)". */
   color: string;
+  /** Large outlined word behind the card text (decorative). */
+  watermark?: { text: string; size: number };
   /** null = not published yet. Never invent a URL. */
   github: string | null;
   live: string | null;
@@ -91,6 +93,7 @@ export const projects: Project[] = [
     status: "deployed",
     cover: "learnsphere",
     color: "var(--accent)",
+    watermark: { text: "Learn", size: 110 },
     github: null,
     live: "https://oromia-learnsphere.pages.dev/",
     api: "https://oromia-learnsphere-api.onrender.com",
@@ -136,6 +139,7 @@ export const projects: Project[] = [
     status: "concept",
     cover: "ai",
     color: "var(--c-violet)",
+    watermark: { text: "AI", size: 170 },
     github: null,
     live: null,
     api: null,
@@ -179,6 +183,7 @@ export const projects: Project[] = [
     status: "concept",
     cover: "city",
     color: "var(--c-amber)",
+    watermark: { text: "Hub", size: 150 },
     github: null,
     live: null,
     api: null,
@@ -211,6 +216,7 @@ export const projects: Project[] = [
     status: "concept",
     cover: "city",
     color: "var(--c-sky)",
+    watermark: { text: "City", size: 130 },
     github: null,
     live: null,
     api: null,

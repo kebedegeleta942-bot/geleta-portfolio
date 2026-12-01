@@ -29,6 +29,8 @@ export interface SkillGroup {
   description: string;
   /** Category accent color token (defined in styles/index.css). */
   color: string;
+  /** Large outlined word behind the card text (decorative), with its size in px. */
+  watermark: { text: string; size: number };
   skills: Skill[];
 }
 
@@ -43,6 +45,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Frontend Development",
     description: "Building responsive, accessible, and maintainable user interfaces.",
     color: "var(--c-sky)",
+    watermark: { text: "UI", size: 190 },
     skills: [
       { name: "HTML", icon: "html", level: "hands-on" },
       { name: "CSS", icon: "css", level: "hands-on" },
@@ -59,6 +62,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Backend Development",
     description: "Developing server-side applications, APIs, and application logic.",
     color: "var(--accent)",
+    watermark: { text: "API", size: 150 },
     skills: [
       { name: "Node.js", icon: "node", level: "hands-on" },
       { name: "Express.js", icon: "express", level: "hands-on" },
@@ -73,6 +77,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Databases",
     description: "Designing, querying, and managing structured data.",
     color: "var(--c-amber)",
+    watermark: { text: "Data", size: 120 },
     skills: [
       { name: "PostgreSQL", icon: "postgresql", level: "hands-on" },
       { name: "SQL", level: "hands-on" },
@@ -86,6 +91,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools & Platforms",
     description: "Managing development workflows, version control, and deployment.",
     color: "var(--c-violet)",
+    watermark: { text: "Tools", size: 100 },
     skills: [
       { name: "Git", icon: "git", level: "hands-on" },
       { name: "GitHub", icon: "github", level: "hands-on" },
@@ -103,6 +109,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Computer Science Foundations",
     description: "Understanding the fundamental principles behind modern computing systems.",
     color: "var(--c-rose)",
+    watermark: { text: "CS", size: 190 },
     skills: [
       { name: "Data Structures & Algorithms" },
       { name: "Object-Oriented Programming" },
@@ -121,6 +128,7 @@ export const skillGroups: SkillGroup[] = [
     title: "AI & Emerging Technologies",
     description: "Exploring artificial intelligence and modern intelligent systems.",
     color: "var(--c-cyan)",
+    watermark: { text: "AI", size: 190 },
     skills: [
       { name: "Artificial Intelligence" },
       { name: "Generative AI" },

@@ -8,10 +8,12 @@ interface Props {
   index: number | null;
   onIndex: (i: number) => void;
   onClose: () => void;
+  /** Word used in the accessible labels. Defaults to "screenshot". */
+  noun?: string;
 }
 
 /** Full-size screenshot viewer. Native <dialog>: Esc closes, focus is trapped. Arrow keys move between images. */
-export function Lightbox({ images, index, onIndex, onClose }: Props) {
+export function Lightbox({ images, index, onIndex, onClose, noun = "screenshot" }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const open = index !== null;
 
@@ -38,7 +40,7 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
     <dialog
       ref={ref}
       className="lightbox"
-      aria-label="Screenshot viewer"
+      aria-label={`${noun[0].toUpperCase()}${noun.slice(1)} viewer`}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
     >
@@ -73,7 +75,7 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
               type="button"
               className="btn btn-ghost"
               onClick={() => onIndex((index - 1 + images.length) % images.length)}
-              aria-label="Previous screenshot"
+              aria-label={`Previous ${noun}`}
             >
               <Icon name="arrow-right" size={16} className="rotate-180" /> Prev
             </button>
@@ -84,7 +86,7 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
               type="button"
               className="btn btn-ghost"
               onClick={() => onIndex((index + 1) % images.length)}
-              aria-label="Next screenshot"
+              aria-label={`Next ${noun}`}
             >
               Next <Icon name="arrow-right" size={16} />
             </button>

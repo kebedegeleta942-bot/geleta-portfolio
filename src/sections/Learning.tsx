@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { learningAreas } from "../data/learning";
@@ -26,25 +27,31 @@ export function Learning() {
           </p>
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {learningAreas.map((a, i) => (
             <Reveal as="li" key={a.title} delay={(i % 3) * 80} className="min-w-0">
-              <article
-                className="learn-item h-full rounded-xl bg-surface p-5"
-                style={
-                  {
-                    "--c": a.color,
-                    borderStyle: "solid",
-                    borderWidth: "1px 1px 1px 4px",
-                    borderColor: `color-mix(in srgb, ${a.color} 25%, var(--line)) color-mix(in srgb, ${a.color} 25%, var(--line)) color-mix(in srgb, ${a.color} 25%, var(--line)) ${a.color}`,
-                  } as CSSProperties
-                }
-              >
-                <p className="font-mono text-xs" style={{ color: a.color }}>
-                  {String(i + 1).padStart(2, "0")}
+              <article className="fcard h-full min-h-[17rem]" style={{ "--c": a.color } as CSSProperties}>
+                <div className="fcard-glow" aria-hidden="true" />
+                <p className="fcard-wm" aria-hidden="true" style={{ fontSize: a.watermark.size }}>
+                  {a.watermark.text}
                 </p>
-                <h3 className="mt-1 font-display text-base font-bold leading-snug">{a.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{a.text}</p>
+
+                <div className="relative z-[1] flex h-full flex-col gap-3.5 p-6">
+                  <div className="flex items-start justify-between">
+                    <span className="fcard-icon">
+                      <Icon name={a.icon} size={22} />
+                    </span>
+                    <span className="font-mono text-[0.8rem]" style={{ color: "var(--c)" }}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-extrabold leading-snug tracking-tight">{a.title}</h3>
+                  <p className="text-[0.95rem] leading-relaxed text-muted">{a.text}</p>
+                  <p className="mt-auto flex items-center gap-2.5 border-t border-line pt-4 text-[0.8rem] text-fg/80">
+                    <span className="pulse-dot inline-block h-[9px] w-[9px] rounded-full" style={{ background: "var(--c)" }} aria-hidden="true" />
+                    Currently learning
+                  </p>
+                </div>
               </article>
             </Reveal>
           ))}

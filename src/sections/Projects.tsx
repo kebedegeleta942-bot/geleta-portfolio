@@ -19,7 +19,7 @@ export function Projects() {
           id="projects-title"
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-12 md:grid-cols-2 md:gap-x-14 md:gap-y-14">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} onOpen={setSelected} />
           ))}

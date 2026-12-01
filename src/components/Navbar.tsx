@@ -12,6 +12,7 @@ export const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "interests", label: "Interests" },
+  { id: "certificates", label: "Certificates" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -64,7 +65,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
           {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <li key={item.id}>
               <a
@@ -87,7 +88,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +100,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-bg md:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-bg lg:hidden">
           <ul className="container-page flex flex-col py-3">
             {navItems.map((item) => (
               <li key={item.id}>

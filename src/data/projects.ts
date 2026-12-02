@@ -1,6 +1,7 @@
 import { oromiaImages } from "./oromiaImages";
 import { ethioImages } from "./ethioImages";
 import { hubImages } from "./hubImages";
+import { adamaImages } from "./adamaImages";
 
 export type ProjectStatus = "deployed" | "concept" | "in-progress";
 
@@ -96,7 +97,7 @@ export const projects: Project[] = [
     watermark: { text: "Learn", size: 110 },
     github: null,
     live: "https://oromia-learnsphere.pages.dev/",
-    api: "https://oromia-learnsphere-api.onrender.com",
+    api:null,
     note: "The API runs on a free hosting tier, so the first request after a quiet period can be slow.",
     images: oromiaImages,
   },
@@ -108,7 +109,7 @@ export const projects: Project[] = [
     problem:
       "Quality learning support for technical subjects is hard to access. Students need help simplifying complex concepts, getting unstuck on code, and preparing for exams.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "[Add: what you personally designed or built on this project]",
+    contribution: "Designed and developed an AI-powered academic and career assistant for Ethiopian CSE students, integrating AI capabilities to support technical learning, programming, exam preparation, career guidance, and professional development.",
     // These are the project's stated goals, not confirmed shipped features.
     features: [
       "Simplifies complex technical concepts",
@@ -143,7 +144,7 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "The features above are the project's goals. Implemented functionality will be marked here once confirmed.",
+    note: "The screenshots showcase the platform's interface and key features using sample data.",
     images: ethioImages,
   },
   {
@@ -152,9 +153,9 @@ export const projects: Project[] = [
     summary:
       "A digital service marketplace that connects customers with trusted, skilled service providers across Ethiopia, from electricians and plumbers to technicians, tutors and designers.",
     problem:
-      "Finding reliable service professionals is slow and uncertain. Customers need a way to discover, compare and book trusted providers, and providers need a way to show their skills and grow their business.",
+      "Finding reliable service providers is often difficult due to fragmented information, limited trust, and the lack of a centralized platform for connecting customers with professionals.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "[Add: what you personally designed or built on this project]",
+    contribution: "Designed and developed the platform concept, focusing on service discovery, provider profiles, customer connections, booking workflows, and a user-friendly interface.",
     // Taken from the project description. Confirm each one is implemented before publishing.
     features: [
       "Service discovery and provider comparison",
@@ -187,7 +188,7 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "The screenshots use sample data. The features above come from the project description; implemented functionality will be marked here once confirmed.",
+    note: "The screenshots showcase the platform's interface and key features using sample data.",
     images: hubImages,
   },
   {
@@ -196,9 +197,9 @@ export const projects: Project[] = [
     summary:
       "A digital platform concept focused on improving access to city-related digital services and information through an integrated software system.",
     problem:
-      "City services and information are spread across different channels, which makes them harder for residents to find and use.",
+      "SME registration, business inspections, and monitoring, along with youth employment records, require a centralized digital system to improve data management, coordination, and administrative oversight.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "[Add: what you personally designed or built on this project]",
+    contribution: "Designed and developed the platform's frontend and backend, built REST APIs, designed database structures, and implemented role-based access control to support different city service workflows.",
     features: [],
     engineeringNotes: [],
     // Intended architecture. Remove anything you did not actually use before publishing.
@@ -220,7 +221,7 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "Presented as a concept. Implemented parts and prototypes will be listed here once confirmed.",
-    images: [],
+    note: "Developed a functional system with integrated frontend, backend, database management, and role-based access control.",
+    images: adamaImages,
   },
 ];

@@ -1,11 +1,18 @@
 import { useState } from "react";
-import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
-import { SkillCategory, type SkillFilter } from "../components/SkillCategory";
-import { levelLabels, skillGroups } from "../data/skills";
+import { Reveal } from "../components/Reveal.tsx";
+import { SectionHeading } from "../components/SectionHeading.tsx";
+import {
+  SkillCategory,
+  type SkillFilter,
+} from "../components/SkillCategory.tsx";
+import { levelLabels, skillGroups } from "../data/skills.ts";
 
 const all = skillGroups.flatMap((g) => g.skills);
-const count = (f: SkillFilter) => (f === "all" ? all.filter((s) => s.level).length : all.filter((s) => s.level === f).length);
+const count = (
+  f: SkillFilter,
+) => (f === "all"
+  ? all.filter((s) => s.level).length
+  : all.filter((s) => s.level === f).length);
 
 const filters: { id: SkillFilter; label: string; mark: string }[] = [
   { id: "all", label: "All skills", mark: "sk-k-all" },
@@ -18,8 +25,21 @@ export function Skills() {
   const [filter, setFilter] = useState<SkillFilter>("all");
 
   return (
-    <section id="skills" className="relative overflow-x-clip border-t border-line py-20 md:py-28" aria-labelledby="skills-title">
-      <div className="hero-glow hero-glow-a" style={{ top: "-14rem", left: "50%", right: "auto", marginLeft: "-19rem" }} aria-hidden="true" />
+    <section
+      id="skills"
+      className="relative overflow-x-clip border-t border-line py-20 md:py-28"
+      aria-labelledby="skills-title"
+    >
+      <div
+        className="hero-glow hero-glow-a"
+        style={{
+          top: "-14rem",
+          left: "50%",
+          right: "auto",
+          marginLeft: "-19rem",
+        }}
+        aria-hidden="true"
+      />
       <div className="container-page relative">
         <SectionHeading
           index="02"
@@ -30,7 +50,11 @@ export function Skills() {
         />
 
         <Reveal>
-          <div className="mb-9 flex flex-wrap items-center gap-3" role="group" aria-label="Highlight skills by experience level">
+          <div
+            className="mb-9 flex flex-wrap items-center gap-3"
+            role="group"
+            aria-label="Highlight skills by experience level"
+          >
             {filters.map((f) => (
               <button
                 key={f.id}
@@ -44,13 +68,21 @@ export function Skills() {
                 <span className="text-muted/80">{count(f.id)}</span>
               </button>
             ))}
-            <span className="pl-2 text-sm text-muted">Foundations and AI topics are listed without a level.</span>
+            <span className="pl-2 text-sm text-muted">
+              Foundations and AI topics are listed without a level.
+            </span>
           </div>
         </Reveal>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g, i) => (
-            <SkillCategory key={g.id} group={g} index={i} delay={(i % 3) * 80} filter={filter} />
+            <SkillCategory
+              key={g.id}
+              group={g}
+              index={i}
+              delay={(i % 3) * 80}
+              filter={filter}
+            />
           ))}
         </div>
       </div>

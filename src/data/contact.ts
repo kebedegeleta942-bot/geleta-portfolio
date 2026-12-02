@@ -1,6 +1,6 @@
-import { profile } from "./profile";
-import { socialLinks, type SocialKey } from "./socialLinks";
-import type { IconName } from "../components/Icon";
+import { profile } from "./profile.ts";
+import { type SocialKey, socialLinks } from "./socialLinks.ts";
+import type { IconName } from "../components/Icon.tsx";
 
 /**
  * Contact section configuration.
@@ -40,7 +40,16 @@ const method = (
   external: boolean,
 ): ContactMethod => {
   const l = byKey(key);
-  return { key, label: l.label, value: l.display ?? l.href, href: l.href, external, placeholder: l.placeholder, icon, color };
+  return {
+    key,
+    label: l.label,
+    value: l.display ?? l.href,
+    href: l.href,
+    external,
+    placeholder: l.placeholder,
+    icon,
+    color,
+  };
 };
 
 export const contactMethods: ContactMethod[] = [
@@ -65,10 +74,10 @@ export const contactMethods: ContactMethod[] = [
  * For a PDF in /public, the viewer hints (#toolbar=0) ask the browser to hide its toolbar.
  * This is a convenience, not protection: anyone who can view a file can still save it.
  */
-export const resumeViewUrl =
-  profile.resumeUrl.startsWith("/") && profile.resumeUrl.toLowerCase().endsWith(".pdf")
-    ? `${profile.resumeUrl}#toolbar=0&navpanes=0`
-    : profile.resumeUrl;
+export const resumeViewUrl = profile.resumeUrl.startsWith("/") &&
+    profile.resumeUrl.toLowerCase().endsWith(".pdf")
+  ? `${profile.resumeUrl}#toolbar=0&navpanes=0`
+  : profile.resumeUrl;
 
 /** Shortcuts used by the action buttons. */
 export const links = {

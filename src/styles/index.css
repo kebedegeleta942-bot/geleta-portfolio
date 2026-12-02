@@ -111,7 +111,8 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s
+    ease;
   cursor: pointer;
 }
 .btn:active {
@@ -166,7 +167,8 @@ body {
 /* Interests and Learning cards: hover lift + tinted border using --c from the element */
 .interest-card,
 .learn-item {
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color
+    0.25s ease;
 }
 .interest-card:hover,
 .learn-item:hover {
@@ -215,8 +217,10 @@ body {
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent
+    75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%,
+    transparent 75%);
   opacity: 0.55;
 }
 
@@ -304,7 +308,8 @@ dialog.modal::backdrop {
 
 /* ---------- Hero ---------- */
 .grad {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--grad-mid) 45%, var(--accent) 90%);
+  background: linear-gradient(100deg, var(--accent) 0%, var(--grad-mid) 45%,
+    var(--accent) 90%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -327,12 +332,14 @@ dialog.modal::backdrop {
 .hero-glow-a {
   top: -11rem;
   right: -8rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%,
+    transparent) 0%, transparent 65%);
 }
 .hero-glow-b {
   bottom: -16rem;
   left: -10rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c-sky) 14%, transparent) 0%, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-sky) 14%,
+    transparent) 0%, transparent 65%);
 }
 
 .float-card {
@@ -354,14 +361,32 @@ dialog.modal::backdrop {
   animation: pk-up 2.4s ease-in-out infinite;
 }
 @keyframes pk-down {
-  0% { top: -4px; opacity: 0; }
-  15%, 85% { opacity: 1; }
-  100% { top: 36px; opacity: 0; }
+  0% {
+    top: -4px;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 36px;
+    opacity: 0;
+  }
 }
 @keyframes pk-up {
-  0% { top: 36px; opacity: 0; }
-  15%, 85% { opacity: 1; }
-  100% { top: -4px; opacity: 0; }
+  0% {
+    top: 36px;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: -4px;
+    opacity: 0;
+  }
 }
 
 /* Layer buttons: --c is set per layer */
@@ -376,7 +401,8 @@ dialog.modal::backdrop {
   color: inherit;
   border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent);
   background: color-mix(in srgb, var(--c) 6%, transparent);
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .layer:hover {
   transform: translateX(4px);
@@ -385,7 +411,8 @@ dialog.modal::backdrop {
 .layer[aria-pressed="true"] {
   border-color: var(--c);
   background: color-mix(in srgb, var(--c) 14%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 9%, transparent), 0 14px 34px -14px color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 9%, transparent), 0 14px
+    34px -14px color-mix(in srgb, var(--c) 55%, transparent);
 }
 .layer-badge {
   display: flex;
@@ -416,7 +443,10 @@ dialog.modal::backdrop {
   animation: swap-in 0.35s ease;
 }
 @keyframes swap-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .principle {
@@ -431,10 +461,25 @@ dialog.modal::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grad { animation: none; color: var(--accent); background: none; }
-  .float-card, .pk-down, .pk-up, .arch-detail { animation: none; }
-  .pk-down, .pk-up { opacity: 0; }
-  .layer:hover, .principle:hover { transform: none; }
+  .grad {
+    animation: none;
+    color: var(--accent);
+    background: none;
+  }
+  .float-card,
+  .pk-down,
+  .pk-up,
+  .arch-detail {
+    animation: none;
+  }
+  .pk-down,
+  .pk-up {
+    opacity: 0;
+  }
+  .layer:hover,
+  .principle:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Areas of Interest cards (--c set per card) ---------- */
@@ -444,13 +489,16 @@ dialog.modal::backdrop {
   isolation: isolate;
   border-radius: 1.25rem;
   border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line));
-  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 8%, var(--surface)) 0%, var(--surface) 60%);
-  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 8%,
+    var(--surface)) 0%, var(--surface) 60%);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s
+    ease;
 }
 .fcard:hover {
   transform: translateY(-5px);
   border-color: var(--c);
-  box-shadow: 0 28px 56px -28px var(--c), 0 0 0 4px color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: 0 28px 56px -28px var(--c), 0 0 0 4px color-mix(in srgb, var(--c)
+    10%, transparent);
 }
 .fcard-wm {
   position: absolute;
@@ -469,7 +517,8 @@ dialog.modal::backdrop {
   -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 22%, transparent);
   pointer-events: none;
   user-select: none;
-  transition: transform 0.5s ease, color 0.5s ease, -webkit-text-stroke-color 0.5s ease;
+  transition: transform 0.5s ease, color 0.5s ease, -webkit-text-stroke-color
+    0.5s ease;
 }
 .fcard:hover .fcard-wm {
   transform: translate(-10px, -6px) scale(1.03);
@@ -485,7 +534,8 @@ dialog.modal::backdrop {
   border-radius: 50%;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 24%, transparent) 0%, transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 24%,
+    transparent) 0%, transparent 68%);
   opacity: 0.7;
   transition: opacity 0.28s ease;
 }
@@ -503,12 +553,28 @@ dialog.modal::backdrop {
   background: color-mix(in srgb, var(--c) 14%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
 }
-.st-building { background: var(--c); border: 1.5px solid var(--c); }
-.st-practicing { background: transparent; border: 1.5px solid var(--c); }
-.st-exploring { background: transparent; border: 1.5px dashed var(--c); }
+.st-building {
+  background: var(--c);
+  border: 1.5px solid var(--c);
+}
+.st-practicing {
+  background: transparent;
+  border: 1.5px solid var(--c);
+}
+.st-exploring {
+  background: transparent;
+  border: 1.5px dashed var(--c);
+}
 @media (prefers-reduced-motion: reduce) {
-  .fcard, .fcard-wm, .fcard-glow { transition: none; }
-  .fcard:hover, .fcard:hover .fcard-wm { transform: none; }
+  .fcard,
+  .fcard-wm,
+  .fcard-glow {
+    transition: none;
+  }
+  .fcard:hover,
+  .fcard:hover .fcard-wm {
+    transform: none;
+  }
 }
 
 /* ---------- Profile card glow system ---------- */
@@ -522,16 +588,24 @@ dialog.modal::backdrop {
   --p: 1;
   transition: --p 0.6s ease;
 }
-.pc-on { --p: 1; }
-.pc-off { --p: 0; }
-.pc-auto { animation: pc-power 10s linear infinite; }
+.pc-on {
+  --p: 1;
+}
+.pc-off {
+  --p: 0;
+}
+.pc-auto {
+  animation: pc-power 10s linear infinite;
+}
 
 .pc-halo {
   position: absolute;
   inset: -70px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 40%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb,
+    var(--accent) 34%, transparent) 0%, color-mix(in srgb, var(--accent) 10%,
+    transparent) 40%, transparent 70%);
   opacity: var(--p);
 }
 .pc-back1,
@@ -543,33 +617,42 @@ dialog.modal::backdrop {
 }
 .pc-back1 {
   inset: -14px 14px 14px -14px;
-  border-color: color-mix(in srgb, var(--c-sky) calc(var(--p) * 55%), var(--line));
+  border-color: color-mix(in srgb, var(--c-sky) calc(var(--p) * 55%),
+    var(--line));
 }
 .pc-back2 {
   inset: 14px -14px -14px 14px;
-  border-color: color-mix(in srgb, var(--c-violet) calc(var(--p) * 55%), var(--line));
+  border-color: color-mix(in srgb, var(--c-violet) calc(var(--p) * 55%),
+    var(--line));
 }
 .pc-main {
   border-radius: 1.5rem;
-  border: 1.5px solid color-mix(in srgb, var(--accent) calc(22% + var(--p) * 78%), transparent);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) calc(var(--p) * 7%), var(--surface)) 0%, var(--surface) 65%);
+  border: 1.5px solid color-mix(in srgb, var(--accent) calc(22% + var(--p) *
+    78%), transparent);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent)
+    calc(var(--p) * 7%), var(--surface)) 0%, var(--surface) 65%);
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent) calc(var(--p) * 12%), transparent),
-    0 0 70px -6px color-mix(in srgb, var(--accent) calc(var(--p) * 45%), transparent),
+    0 0 0 4px color-mix(in srgb, var(--accent) calc(var(--p) * 12%),
+    transparent),
+    0 0 70px -6px color-mix(in srgb, var(--accent) calc(var(--p) * 45%),
+    transparent),
     0 30px 60px -30px rgba(0, 0, 0, 0.7);
 }
 .pc-photo {
   background: var(--surface-2);
-  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--p) * 75%), var(--line));
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--p) * 75%),
+    var(--line));
 }
 .pc-photo-img {
-  filter: brightness(calc(0.6 + var(--p) * 0.45)) saturate(calc(0.7 + var(--p) * 0.35));
+  filter: brightness(calc(0.6 + var(--p) * 0.45)) saturate(calc(0.7 + var(--p) *
+    0.35));
 }
 .pc-photo-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 46px color-mix(in srgb, var(--accent) calc(var(--p) * 22%), transparent);
+  box-shadow: inset 0 0 46px color-mix(in srgb, var(--accent) calc(var(--p) *
+    22%), transparent);
 }
 .pc-sweep {
   position: absolute;
@@ -578,11 +661,16 @@ dialog.modal::backdrop {
   left: 0;
   width: 36%;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--accent) 38%, transparent) 50%, transparent 100%);
+  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb,
+    var(--accent) 38%, transparent) 50%, transparent 100%);
   transform: translateX(-170%) skewX(-18deg);
 }
-.pc-auto .pc-sweep { animation: pc-sweep-auto 10s linear infinite; }
-.pc-on .pc-sweep { animation: pc-sweep-once 1s ease-out 1; }
+.pc-auto .pc-sweep {
+  animation: pc-sweep-auto 10s linear infinite;
+}
+.pc-on .pc-sweep {
+  animation: pc-sweep-once 1s ease-out 1;
+}
 
 .pc-pill-profile {
   background: var(--bg);
@@ -592,14 +680,17 @@ dialog.modal::backdrop {
 .pc-pill-open {
   background: var(--bg);
   color: color-mix(in srgb, var(--accent) calc(var(--p) * 100%), var(--muted));
-  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--p) * 60%), var(--line));
-  box-shadow: 0 0 calc(var(--p) * 20px) -4px color-mix(in srgb, var(--accent) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--p) * 60%),
+    var(--line));
+  box-shadow: 0 0 calc(var(--p) * 20px) -4px color-mix(in srgb, var(--accent)
+    80%, transparent);
 }
 .pc-open-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) calc(var(--p) * 100%), var(--muted));
+  background: color-mix(in srgb, var(--accent) calc(var(--p) * 100%),
+    var(--muted));
   box-shadow: 0 0 calc(var(--p) * 10px) var(--accent);
 }
 .pc-name {
@@ -609,10 +700,14 @@ dialog.modal::backdrop {
   width: 40px;
   height: 3px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--accent) calc(var(--p) * 100%), var(--line));
-  box-shadow: 0 0 calc(var(--p) * 14px) color-mix(in srgb, var(--accent) 90%, transparent);
+  background: color-mix(in srgb, var(--accent) calc(var(--p) * 100%),
+    var(--line));
+  box-shadow: 0 0 calc(var(--p) * 14px) color-mix(in srgb, var(--accent) 90%,
+    transparent);
 }
-.pc-chips { opacity: calc(0.62 + var(--p) * 0.38); }
+.pc-chips {
+  opacity: calc(0.62 + var(--p) * 0.38);
+}
 
 .pc-switch {
   display: inline-flex;
@@ -650,28 +745,67 @@ dialog.modal::backdrop {
 }
 
 @keyframes pc-power {
-  0%, 54% { --p: 1; }
-  56% { --p: 0.2; }
-  58% { --p: 1; }
-  60% { --p: 0.15; }
-  61.5% { --p: 0.7; }
-  64%, 84% { --p: 0; }
-  86% { --p: 1; }
-  87.5% { --p: 0.2; }
-  89%, 100% { --p: 1; }
+  0%,
+  54% {
+    --p: 1;
+  }
+  56% {
+    --p: 0.2;
+  }
+  58% {
+    --p: 1;
+  }
+  60% {
+    --p: 0.15;
+  }
+  61.5% {
+    --p: 0.7;
+  }
+  64%,
+  84% {
+    --p: 0;
+  }
+  86% {
+    --p: 1;
+  }
+  87.5% {
+    --p: 0.2;
+  }
+  89%,
+  100% {
+    --p: 1;
+  }
 }
 @keyframes pc-sweep-auto {
-  0%, 85% { transform: translateX(-170%) skewX(-18deg); }
-  93%, 100% { transform: translateX(380%) skewX(-18deg); }
+  0%,
+  85% {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  93%,
+  100% {
+    transform: translateX(380%) skewX(-18deg);
+  }
 }
 @keyframes pc-sweep-once {
-  0% { transform: translateX(-170%) skewX(-18deg); }
-  100% { transform: translateX(380%) skewX(-18deg); }
+  0% {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(380%) skewX(-18deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pc-auto { animation: none; }
-  .pc-auto .pc-sweep, .pc-on .pc-sweep { animation: none; }
-  .pc-wrap, .pc-thumb { transition: none; }
+  .pc-auto {
+    animation: none;
+  }
+  .pc-auto .pc-sweep,
+  .pc-on .pc-sweep {
+    animation: none;
+  }
+  .pc-wrap,
+  .pc-thumb {
+    transition: none;
+  }
 }
 
 /* ---------- My Approach timeline (--c set per step) ---------- */
@@ -688,7 +822,8 @@ dialog.modal::backdrop {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s
+    ease;
 }
 .ap-step:hover {
   background: color-mix(in srgb, var(--c) 5%, transparent);
@@ -699,8 +834,10 @@ dialog.modal::backdrop {
 }
 .ap-step.on {
   border-color: color-mix(in srgb, var(--c) 55%, transparent);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--c) 10%, var(--surface)) 0%, var(--surface) 70%);
-  box-shadow: 0 24px 50px -28px var(--c), 0 0 0 4px color-mix(in srgb, var(--c) 8%, transparent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--c) 10%,
+    var(--surface)) 0%, var(--surface) 70%);
+  box-shadow: 0 24px 50px -28px var(--c), 0 0 0 4px color-mix(in srgb, var(--c)
+    8%, transparent);
 }
 .ap-clip {
   position: absolute;
@@ -716,7 +853,8 @@ dialog.modal::backdrop {
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c) 26%, transparent) 0%, transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 26%,
+    transparent) 0%, transparent 68%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -734,7 +872,8 @@ dialog.modal::backdrop {
   letter-spacing: -0.05em;
   color: color-mix(in srgb, var(--c) 5%, transparent);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 14%, transparent);
-  transition: color 0.45s ease, -webkit-text-stroke-color 0.45s ease, transform 0.45s ease;
+  transition: color 0.45s ease, -webkit-text-stroke-color 0.45s ease, transform
+    0.45s ease;
 }
 .ap-step.on .ap-wm {
   color: color-mix(in srgb, var(--c) 10%, transparent);
@@ -755,13 +894,15 @@ dialog.modal::backdrop {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
-  transition: background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, transform 0.35s ease;
+  transition: background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease,
+    transform 0.35s ease;
 }
 .ap-step.on .ap-node {
   background: var(--c);
   color: var(--bg);
   transform: scale(1.08);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent), 0 0 26px color-mix(in srgb, var(--c) 70%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent), 0 0 26px
+    color-mix(in srgb, var(--c) 70%, transparent);
 }
 /* Vertical line joining one node to the next; lit up to the active step */
 .ap-seg {
@@ -778,10 +919,20 @@ dialog.modal::backdrop {
   background: var(--c);
   box-shadow: 0 0 12px color-mix(in srgb, var(--c) 70%, transparent);
 }
-.ap-ttl { color: color-mix(in srgb, var(--fg) 80%, var(--muted)); transition: color 0.35s ease; }
-.ap-step.on .ap-ttl { color: var(--fg); }
-.ap-dsc { color: var(--muted); transition: color 0.35s ease; }
-.ap-step.on .ap-dsc { color: color-mix(in srgb, var(--fg) 78%, var(--muted)); }
+.ap-ttl {
+  color: color-mix(in srgb, var(--fg) 80%, var(--muted));
+  transition: color 0.35s ease;
+}
+.ap-step.on .ap-ttl {
+  color: var(--fg);
+}
+.ap-dsc {
+  color: var(--muted);
+  transition: color 0.35s ease;
+}
+.ap-step.on .ap-dsc {
+  color: color-mix(in srgb, var(--fg) 78%, var(--muted));
+}
 .ap-dot {
   width: 22px;
   height: 4px;
@@ -795,8 +946,20 @@ dialog.modal::backdrop {
   box-shadow: 0 0 10px color-mix(in srgb, var(--c) 70%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ap-step, .ap-glow, .ap-wm, .ap-node, .ap-seg, .ap-ttl, .ap-dsc, .ap-dot { transition: none; }
-  .ap-step.on .ap-node, .ap-step.on .ap-wm { transform: none; }
+  .ap-step,
+  .ap-glow,
+  .ap-wm,
+  .ap-node,
+  .ap-seg,
+  .ap-ttl,
+  .ap-dsc,
+  .ap-dot {
+    transition: none;
+  }
+  .ap-step.on .ap-node,
+  .ap-step.on .ap-wm {
+    transform: none;
+  }
 }
 
 /* Quieter watermark for dense cards (project cards carry chips and buttons) */
@@ -822,7 +985,8 @@ dialog.modal::backdrop {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
 }
 .sk-fbtn:hover {
   transform: translateY(-2px);
@@ -841,10 +1005,19 @@ dialog.modal::backdrop {
   border-radius: 50%;
   box-sizing: border-box;
 }
-.sk-k-all { background: linear-gradient(135deg, var(--c-sky), var(--accent), var(--c-amber)); }
-.sk-k-h { background: var(--fg); }
-.sk-k-f { border: 1.5px solid var(--fg); }
-.sk-k-l { border: 1.5px dashed var(--fg); }
+.sk-k-all {
+  background: linear-gradient(135deg, var(--c-sky), var(--accent),
+    var(--c-amber));
+}
+.sk-k-h {
+  background: var(--fg);
+}
+.sk-k-f {
+  border: 1.5px solid var(--fg);
+}
+.sk-k-l {
+  border: 1.5px dashed var(--fg);
+}
 
 .sk-meter {
   height: 5px;
@@ -908,10 +1081,23 @@ dialog.modal::backdrop {
   color: var(--muted);
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
-.sk-dot { display: block; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
-.sk-dot-h { background: var(--c); box-shadow: 0 0 8px var(--c); }
-.sk-dot-f { border: 1.5px solid var(--c); }
-.sk-dot-l { border: 1.5px dashed var(--c); }
+.sk-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.sk-dot-h {
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.sk-dot-f {
+  border: 1.5px solid var(--c);
+}
+.sk-dot-l {
+  border: 1.5px dashed var(--c);
+}
 
 .sk-pill {
   border-radius: 999px;
@@ -919,7 +1105,8 @@ dialog.modal::backdrop {
   font-size: 0.875rem;
   border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line));
   background: color-mix(in srgb, var(--c) 7%, transparent);
-  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.3s ease,
+    transform 0.2s ease;
 }
 .sk-pill:hover {
   background: color-mix(in srgb, var(--c) 16%, transparent);
@@ -927,8 +1114,17 @@ dialog.modal::backdrop {
   transform: translateY(-1px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .sk-fbtn, .sk-row, .sk-tile, .sk-pill { transition: none; }
-  .sk-fbtn:hover, .sk-row:hover, .sk-pill:hover { transform: none; }
+  .sk-fbtn,
+  .sk-row,
+  .sk-tile,
+  .sk-pill {
+    transition: none;
+  }
+  .sk-fbtn:hover,
+  .sk-row:hover,
+  .sk-pill:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Double-box frame behind project cards (same idea as the profile card) ---------- */
@@ -942,7 +1138,8 @@ dialog.modal::backdrop {
   border-radius: 1.45rem;
   border: 1px solid;
   pointer-events: none;
-  transition: inset 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+  transition: inset 0.35s ease, border-color 0.35s ease, background-color 0.35s
+    ease;
 }
 .dbox-b1 {
   inset: calc(var(--off) * -1) var(--off) var(--off) calc(var(--off) * -1);
@@ -953,15 +1150,28 @@ dialog.modal::backdrop {
   inset: var(--off) calc(var(--off) * -1) calc(var(--off) * -1) var(--off);
   border-color: color-mix(in srgb, var(--c) 30%, var(--line));
 }
-.dbox:hover { --off: 16px; }
-.dbox:hover .dbox-b1 { border-color: var(--c); }
-.dbox:hover .dbox-b2 { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
+.dbox:hover {
+  --off: 16px;
+}
+.dbox:hover .dbox-b1 {
+  border-color: var(--c);
+}
+.dbox:hover .dbox-b2 {
+  border-color: color-mix(in srgb, var(--c) 60%, var(--line));
+}
 @media (max-width: 640px) {
-  .dbox { --off: 9px; }
-  .dbox:hover { --off: 9px; }
+  .dbox {
+    --off: 9px;
+  }
+  .dbox:hover {
+    --off: 9px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dbox-b1, .dbox-b2 { transition: none; }
+  .dbox-b1,
+  .dbox-b2 {
+    transition: none;
+  }
 }
 
 /* ---------- Contact section (--c set per row) ---------- */
@@ -970,11 +1180,15 @@ dialog.modal::backdrop {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--fg) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--fg) 4%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--fg) 4%, transparent) 1px,
+    transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 4%, transparent) 1px,
+    transparent 1px);
   background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%,
+    transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent
+    100%);
 }
 .ct-glow {
   position: absolute;
@@ -984,7 +1198,8 @@ dialog.modal::backdrop {
   height: 700px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%,
+    transparent) 0%, transparent 65%);
 }
 .ct-cols {
   display: grid;
@@ -1040,9 +1255,15 @@ dialog.modal::backdrop {
   animation: ct-pulse 2.2s ease-in-out infinite;
 }
 @keyframes ct-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
-  70% { box-shadow: 0 0 0 9px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .ct-row {
@@ -1053,29 +1274,38 @@ dialog.modal::backdrop {
   padding: 0.875rem 1.125rem;
   border-radius: 1rem;
   border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
-  background: linear-gradient(110deg, color-mix(in srgb, var(--c) 8%, var(--surface)) 0%, var(--surface) 70%);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--c) 8%,
+    var(--surface)) 0%, var(--surface) 70%);
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s
+    ease;
 }
 a.ct-row:hover,
 .ct-row.ct-hov:hover {
   transform: translateX(6px);
   border-color: var(--c);
-  box-shadow: 0 18px 40px -22px var(--c), 0 0 0 3px color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: 0 18px 40px -22px var(--c), 0 0 0 3px color-mix(in srgb, var(--c)
+    10%, transparent);
 }
-.ct-row:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.ct-row:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 3px;
+}
 .ct-sheen {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(240px 90px at 0% 50%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+  background: radial-gradient(240px 90px at 0% 50%, color-mix(in srgb, var(--c)
+    22%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 a.ct-row:hover .ct-sheen,
-.ct-row.ct-hov:hover .ct-sheen { opacity: 1; }
+.ct-row.ct-hov:hover .ct-sheen {
+  opacity: 1;
+}
 .ct-tile {
   flex: 0 0 auto;
   display: flex;
@@ -1109,13 +1339,20 @@ a.ct-row:hover .ct-tile,
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.ct-val-link:hover { color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
+.ct-val-link:hover {
+  color: var(--c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ct-arrow {
   flex: 0 0 auto;
   color: var(--muted);
   transition: color 0.25s ease, transform 0.25s ease;
 }
-a.ct-row:hover .ct-arrow { color: var(--c); transform: translate(2px, -2px); }
+a.ct-row:hover .ct-arrow {
+  color: var(--c);
+  transform: translate(2px, -2px);
+}
 .ct-copy {
   flex: 0 0 auto;
   display: inline-flex;
@@ -1132,26 +1369,45 @@ a.ct-row:hover .ct-arrow { color: var(--c); transform: translate(2px, -2px); }
   transition: background 0.2s ease, transform 0.2s ease;
 }
 @media (max-width: 420px) {
-  .ct-copy-t { display: none; }
-  .ct-copy { padding: 0.5rem; }
-  .ct-row { gap: 0.75rem; padding: 0.75rem 0.875rem; }
+  .ct-copy-t {
+    display: none;
+  }
+  .ct-copy {
+    padding: 0.5rem;
+  }
+  .ct-row {
+    gap: 0.75rem;
+    padding: 0.75rem 0.875rem;
+  }
 }
-.ct-copy:hover { background: color-mix(in srgb, var(--c) 18%, transparent); transform: translateY(-1px); }
-.ct-copy:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.ct-copy:hover {
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  transform: translateY(-1px);
+}
+.ct-copy:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 3px;
+}
 
 /* Double-box form */
-.ct-form-wrap { position: relative; }
+.ct-form-wrap {
+  position: relative;
+}
 .ct-halo {
   position: absolute;
   inset: -80px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb,
+    var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 7%,
+    transparent) 42%, transparent 70%);
   opacity: 0.75;
   transition: opacity 0.4s ease;
 }
 .ct-form-wrap:hover .ct-halo,
-.ct-form-wrap:focus-within .ct-halo { opacity: 1; }
+.ct-form-wrap:focus-within .ct-halo {
+  opacity: 1;
+}
 .ct-back1,
 .ct-back2 {
   position: absolute;
@@ -1160,19 +1416,32 @@ a.ct-row:hover .ct-arrow { color: var(--c); transform: translate(2px, -2px); }
   pointer-events: none;
   transition: transform 0.4s ease, border-color 0.4s ease;
 }
-.ct-back1 { inset: -14px 14px 14px -14px; border-color: color-mix(in srgb, var(--c-sky) 55%, var(--line)); }
-.ct-back2 { inset: 14px -14px -14px 14px; border-color: color-mix(in srgb, var(--c-violet) 55%, var(--line)); }
+.ct-back1 {
+  inset: -14px 14px 14px -14px;
+  border-color: color-mix(in srgb, var(--c-sky) 55%, var(--line));
+}
+.ct-back2 {
+  inset: 14px -14px -14px 14px;
+  border-color: color-mix(in srgb, var(--c-violet) 55%, var(--line));
+}
 .ct-form-wrap:hover .ct-back1,
-.ct-form-wrap:focus-within .ct-back1 { transform: translate(-5px, -5px); border-color: var(--c-sky); }
+.ct-form-wrap:focus-within .ct-back1 {
+  transform: translate(-5px, -5px);
+  border-color: var(--c-sky);
+}
 .ct-form-wrap:hover .ct-back2,
-.ct-form-wrap:focus-within .ct-back2 { transform: translate(5px, 5px); border-color: var(--c-violet); }
+.ct-form-wrap:focus-within .ct-back2 {
+  transform: translate(5px, 5px);
+  border-color: var(--c-violet);
+}
 .ct-main {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   border-radius: 1.5rem;
   border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 7%, var(--surface)) 0%, var(--surface) 60%);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 7%,
+    var(--surface)) 0%, var(--surface) 60%);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--accent) 8%, transparent),
     0 0 70px -10px color-mix(in srgb, var(--accent) 40%, transparent),
@@ -1205,19 +1474,35 @@ a.ct-row:hover .ct-arrow { color: var(--c); transform: translate(2px, -2px); }
   color: var(--fg);
   font: inherit;
   font-size: 0.9rem;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s
+    ease;
 }
-.ct-field::placeholder { color: var(--muted); opacity: 0.8; }
-.ct-field:hover { border-color: color-mix(in srgb, var(--fg) 26%, transparent); }
+.ct-field::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+.ct-field:hover {
+  border-color: color-mix(in srgb, var(--fg) 26%, transparent);
+}
 .ct-field:focus {
   outline: none;
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 6%, transparent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
-.ct-field.err { border-color: var(--c-rose); background: color-mix(in srgb, var(--c-rose) 6%, transparent); }
-textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
-.ct-err { font-size: 0.78rem; color: var(--c-rose); }
+.ct-field.err {
+  border-color: var(--c-rose);
+  background: color-mix(in srgb, var(--c-rose) 6%, transparent);
+}
+textarea.ct-field {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.ct-err {
+  font-size: 0.78rem;
+  color: var(--c-rose);
+}
 .ct-send {
   display: inline-flex;
   align-items: center;
@@ -1235,12 +1520,26 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   box-shadow: 0 10px 28px -12px var(--accent);
   transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
-.ct-send:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 32px -10px var(--accent); }
-.ct-send:disabled { opacity: 0.7; cursor: progress; }
+.ct-send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px -10px var(--accent);
+}
+.ct-send:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
 .ct-send:focus-visible,
-.ct-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.ct-send svg { transition: transform 0.18s ease; }
-.ct-send:hover:not(:disabled) svg { transform: translate(2px, -2px); }
+.ct-ghost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.ct-send svg {
+  transition: transform 0.18s ease;
+}
+.ct-send:hover:not(:disabled) svg {
+  transform: translate(2px, -2px);
+}
 .ct-ghost {
   display: inline-flex;
   align-items: center;
@@ -1256,7 +1555,10 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
-.ct-ghost:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--fg) 50%, transparent); }
+.ct-ghost:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--fg) 50%, transparent);
+}
 .ct-done-badge {
   display: flex;
   width: 56px;
@@ -1270,11 +1572,36 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ct-row, .ct-tile, .ct-arrow, .ct-sheen, .ct-halo, .ct-back1, .ct-back2, .ct-field, .ct-send, .ct-send svg, .ct-ghost, .ct-copy { transition: none !important; }
-  .ct-live-dot { animation: none; }
-  a.ct-row:hover, .ct-row.ct-hov:hover, .ct-send:hover, .ct-ghost:hover, .ct-copy:hover { transform: none !important; }
-  .ct-form-wrap:hover .ct-back1, .ct-form-wrap:focus-within .ct-back1,
-  .ct-form-wrap:hover .ct-back2, .ct-form-wrap:focus-within .ct-back2 { transform: none; }
+  .ct-row,
+  .ct-tile,
+  .ct-arrow,
+  .ct-sheen,
+  .ct-halo,
+  .ct-back1,
+  .ct-back2,
+  .ct-field,
+  .ct-send,
+  .ct-send svg,
+  .ct-ghost,
+  .ct-copy {
+    transition: none !important;
+  }
+  .ct-live-dot {
+    animation: none;
+  }
+  a.ct-row:hover,
+  .ct-row.ct-hov:hover,
+  .ct-send:hover,
+  .ct-ghost:hover,
+  .ct-copy:hover {
+    transform: none !important;
+  }
+  .ct-form-wrap:hover .ct-back1,
+  .ct-form-wrap:focus-within .ct-back1,
+  .ct-form-wrap:hover .ct-back2,
+  .ct-form-wrap:focus-within .ct-back2 {
+    transform: none;
+  }
 }
 
 /* ---------- Certifications (--c and --d set per card) ---------- */
@@ -1292,26 +1619,81 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
   background: color-mix(in srgb, var(--fg) 3%, transparent);
 }
-.cr-stat b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-.cr-stat span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
-.cr-bg-a, .cr-bg-b, .cr-bg-c { position: absolute; border-radius: 50%; pointer-events: none; }
-.cr-bg-a { top: -200px; left: 50%; width: 900px; height: 520px; margin-left: -450px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 65%); }
-.cr-bg-b { bottom: -260px; left: -180px; width: 640px; height: 640px; background: radial-gradient(circle, color-mix(in srgb, var(--c-violet) 11%, transparent) 0%, transparent 65%); }
-.cr-bg-c { bottom: -260px; right: -180px; width: 640px; height: 640px; background: radial-gradient(circle, color-mix(in srgb, var(--c-rose) 10%, transparent) 0%, transparent 65%); }
+.cr-stat b {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cr-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.cr-bg-a,
+.cr-bg-b,
+.cr-bg-c {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cr-bg-a {
+  top: -200px;
+  left: 50%;
+  width: 900px;
+  height: 520px;
+  margin-left: -450px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%,
+    transparent) 0%, transparent 65%);
+}
+.cr-bg-b {
+  bottom: -260px;
+  left: -180px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-violet) 11%,
+    transparent) 0%, transparent 65%);
+}
+.cr-bg-c {
+  bottom: -260px;
+  right: -180px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-rose) 10%,
+    transparent) 0%, transparent 65%);
+}
 
 /* wrapper: holds the two back outlines and the card */
-.cwrap { position: relative; height: 100%; --mx: 50%; --my: 18%; }
-.cr-b1, .cr-b2 {
+.cwrap {
+  position: relative;
+  height: 100%;
+  --mx: 50%;
+  --my: 18%;
+}
+.cr-b1,
+.cr-b2 {
   position: absolute;
   border-radius: 24px;
   border: 1px solid;
   pointer-events: none;
   transition: transform 0.45s ease, border-color 0.45s ease;
 }
-.cr-b1 { inset: -12px 12px 12px -12px; border-color: color-mix(in srgb, var(--c) 32%, var(--line)); }
-.cr-b2 { inset: 12px -12px -12px 12px; border-color: color-mix(in srgb, var(--c) 24%, var(--line)); }
-.cwrap:is(:hover, :focus-within) .cr-b1 { transform: translate(-6px, -6px); border-color: color-mix(in srgb, var(--c) 80%, transparent); }
-.cwrap:is(:hover, :focus-within) .cr-b2 { transform: translate(6px, 6px); border-color: color-mix(in srgb, var(--c) 65%, transparent); }
+.cr-b1 {
+  inset: -12px 12px 12px -12px;
+  border-color: color-mix(in srgb, var(--c) 32%, var(--line));
+}
+.cr-b2 {
+  inset: 12px -12px -12px 12px;
+  border-color: color-mix(in srgb, var(--c) 24%, var(--line));
+}
+.cwrap:is(:hover, :focus-within) .cr-b1 {
+  transform: translate(-6px, -6px);
+  border-color: color-mix(in srgb, var(--c) 80%, transparent);
+}
+.cwrap:is(:hover, :focus-within) .cr-b2 {
+  transform: translate(6px, 6px);
+  border-color: color-mix(in srgb, var(--c) 65%, transparent);
+}
 .cr-floor {
   position: absolute;
   left: 8%;
@@ -1320,12 +1702,15 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   height: 40px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c) 45%, transparent) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c)
+    45%, transparent) 0%, transparent 70%);
   filter: blur(10px);
   opacity: 0.35;
   transition: opacity 0.4s ease;
 }
-.cwrap:is(:hover, :focus-within) .cr-floor { opacity: 0.9; }
+.cwrap:is(:hover, :focus-within) .cr-floor {
+  opacity: 0.9;
+}
 
 .cr-card {
   position: relative;
@@ -1336,13 +1721,16 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   isolation: isolate;
   border-radius: 22px;
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 8%, var(--surface)) 0%, var(--surface) 58%);
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 8%,
+    var(--surface)) 0%, var(--surface) 58%);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s
+    ease;
 }
 .cwrap:is(:hover, :focus-within) .cr-card {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--c) 85%, transparent);
-  box-shadow: 0 34px 70px -30px var(--c), 0 0 0 4px color-mix(in srgb, var(--c) 9%, transparent);
+  box-shadow: 0 34px 70px -30px var(--c), 0 0 0 4px color-mix(in srgb, var(--c)
+    9%, transparent);
 }
 /* light that follows the pointer: soft pool + lit edge */
 .cr-spot {
@@ -1350,7 +1738,8 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 24%, transparent), transparent 62%);
+  background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in
+    srgb, var(--c) 24%, transparent), transparent 62%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1361,14 +1750,20 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   pointer-events: none;
   border-radius: inherit;
   padding: 1.5px;
-  background: radial-gradient(230px circle at var(--mx) var(--my), var(--c), transparent 68%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: radial-gradient(230px circle at var(--mx) var(--my), var(--c),
+    transparent 68%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0
+    0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0
+    0);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.cwrap:hover .cr-spot, .cwrap:hover .cr-edge { opacity: 1; }
+.cwrap:hover .cr-spot,
+.cwrap:hover .cr-edge {
+  opacity: 1;
+}
 /* spotlight fixture on the top edge */
 .cr-lamp {
   position: absolute;
@@ -1380,7 +1775,8 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   margin-left: -37px;
   border-radius: 0 0 8px 8px;
   background: var(--c);
-  box-shadow: 0 0 18px 2px var(--c), 0 0 46px 6px color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 0 18px 2px var(--c), 0 0 46px 6px color-mix(in srgb, var(--c)
+    60%, transparent);
   animation: crLamp 5s ease-in-out infinite;
   animation-delay: var(--d);
 }
@@ -1394,7 +1790,8 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   aspect-ratio: 3 / 2;
   border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent);
   background:
-    linear-gradient(color-mix(in srgb, var(--c) 7%, transparent) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(color-mix(in srgb, var(--c) 7%, transparent) 1px,
+    transparent 1px) 0 0 / 100% 22px,
     color-mix(in srgb, var(--c) 6%, var(--surface));
   display: flex;
   align-items: center;
@@ -1409,7 +1806,11 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   background: transparent;
   cursor: zoom-in;
 }
-.cr-open:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; border-radius: 14px; }
+.cr-open:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: -4px;
+  border-radius: 14px;
+}
 .cr-img {
   position: absolute;
   inset: 8px;
@@ -1420,7 +1821,9 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
   transition: transform 0.45s ease;
 }
-.cwrap:hover .cr-img { transform: scale(1.025); }
+.cwrap:hover .cr-img {
+  transform: scale(1.025);
+}
 .cr-zoom {
   position: absolute;
   right: 12px;
@@ -1437,7 +1840,11 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   transform: translateY(4px);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.cr-slot:hover .cr-zoom, .cr-slot:focus-within .cr-zoom { opacity: 1; transform: none; }
+.cr-slot:hover .cr-zoom,
+.cr-slot:focus-within .cr-zoom {
+  opacity: 1;
+  transform: none;
+}
 .cr-beam {
   position: absolute;
   top: -8px;
@@ -1446,7 +1853,9 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   height: 135%;
   margin-left: -46%;
   pointer-events: none;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 60%, transparent) 0%, color-mix(in srgb, var(--c) 8%, transparent) 70%, transparent 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 60%,
+    transparent) 0%, color-mix(in srgb, var(--c) 8%, transparent) 70%,
+    transparent 100%);
   clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
   filter: blur(12px);
   opacity: 0.5;
@@ -1454,7 +1863,9 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   animation: crBeam 5s ease-in-out infinite;
   animation-delay: var(--d);
 }
-.cwrap:hover .cr-beam { opacity: 1; }
+.cwrap:hover .cr-beam {
+  opacity: 1;
+}
 .cr-shine {
   position: absolute;
   top: -20%;
@@ -1463,20 +1874,67 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   z-index: 2;
   width: 34%;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--c) 42%, white 10%) 50%, transparent 100%);
+  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb,
+    var(--c) 42%, white 10%) 50%, transparent 100%);
   opacity: 0.45;
   transform: translateX(-160%) skewX(-18deg);
   animation: crShine 7s ease-in-out infinite;
   animation-delay: var(--d);
 }
-.cwrap:hover .cr-shine { animation-duration: 2.4s; }
-.cr-ph { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--c); }
-.cr-ph span { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
-.cr-corner { position: absolute; z-index: 3; width: 12px; height: 12px; border: 2px solid var(--c); opacity: 0.85; pointer-events: none; }
-.cr-tl { top: 6px; left: 6px; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
-.cr-tr { top: 6px; right: 6px; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; }
-.cr-bl { bottom: 6px; left: 6px; border-right: 0; border-top: 0; border-radius: 0 0 0 4px; }
-.cr-br { bottom: 6px; right: 6px; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+.cwrap:hover .cr-shine {
+  animation-duration: 2.4s;
+}
+.cr-ph {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--c);
+}
+.cr-ph span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.cr-corner {
+  position: absolute;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--c);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.cr-tl {
+  top: 6px;
+  left: 6px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 4px 0 0 0;
+}
+.cr-tr {
+  top: 6px;
+  right: 6px;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 4px 0 0;
+}
+.cr-bl {
+  bottom: 6px;
+  left: 6px;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 4px;
+}
+.cr-br {
+  bottom: 6px;
+  right: 6px;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 4px 0;
+}
 
 .cr-wm {
   position: absolute;
@@ -1494,7 +1952,8 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   user-select: none;
   color: color-mix(in srgb, var(--c) 5%, transparent);
   -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 16%, transparent);
-  transition: transform 0.5s ease, color 0.5s ease, -webkit-text-stroke-color 0.5s ease;
+  transition: transform 0.5s ease, color 0.5s ease, -webkit-text-stroke-color
+    0.5s ease;
 }
 .cwrap:hover .cr-wm {
   transform: translate(-12px, -8px) scale(1.04);
@@ -1513,7 +1972,14 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
-.cr-pill i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.cr-pill i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
 .cr-proof {
   display: inline-flex;
   align-items: center;
@@ -1527,22 +1993,81 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
   box-shadow: 0 10px 26px -12px var(--c);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-.cr-proof svg { transition: transform 0.2s ease; }
-.cr-proof:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 16px 34px -10px var(--c); }
-.cr-proof:hover svg { transform: translate(2px, -2px); }
-.cr-proof:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.cr-proof svg {
+  transition: transform 0.2s ease;
+}
+.cr-proof:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 16px 34px -10px var(--c);
+}
+.cr-proof:hover svg {
+  transform: translate(2px, -2px);
+}
+.cr-proof:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
 
-@keyframes crLamp { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-@keyframes crBeam { 0%, 100% { opacity: 0.38; } 50% { opacity: 0.62; } }
+@keyframes crLamp {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes crBeam {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
 @keyframes crShine {
-  0% { transform: translateX(-160%) skewX(-18deg); }
-  55% { transform: translateX(-160%) skewX(-18deg); }
-  80% { transform: translateX(380%) skewX(-18deg); }
-  100% { transform: translateX(380%) skewX(-18deg); }
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  80% {
+    transform: translateX(380%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(380%) skewX(-18deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cr-lamp, .cr-beam, .cr-shine { animation: none !important; }
-  .cr-b1, .cr-b2, .cr-card, .cr-spot, .cr-edge, .cr-wm, .cr-proof, .cr-proof svg, .cr-floor, .cr-beam, .cr-img, .cr-zoom { transition: none !important; }
-  .cwrap:is(:hover, :focus-within) .cr-card, .cr-proof:hover, .cwrap:hover .cr-img { transform: none !important; }
-  .cwrap:is(:hover, :focus-within) .cr-b1, .cwrap:is(:hover, :focus-within) .cr-b2 { transform: none; }
+  .cr-lamp,
+  .cr-beam,
+  .cr-shine {
+    animation: none !important;
+  }
+  .cr-b1,
+  .cr-b2,
+  .cr-card,
+  .cr-spot,
+  .cr-edge,
+  .cr-wm,
+  .cr-proof,
+  .cr-proof svg,
+  .cr-floor,
+  .cr-beam,
+  .cr-img,
+  .cr-zoom {
+    transition: none !important;
+  }
+  .cwrap:is(:hover, :focus-within) .cr-card,
+  .cr-proof:hover,
+  .cwrap:hover .cr-img {
+    transform: none !important;
+  }
+  .cwrap:is(:hover, :focus-within) .cr-b1,
+  .cwrap:is(:hover, :focus-within) .cr-b2 {
+    transform: none;
+  }
 }

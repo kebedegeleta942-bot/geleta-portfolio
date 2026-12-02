@@ -7,7 +7,7 @@ export function useCopy() {
   const [state, setState] = useState<CopyState>("idle");
   const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => globalThis.clearTimeout(timer.current), []);
 
   const copy = useCallback(async (text: string) => {
     let next: CopyState = "copied";
@@ -17,8 +17,8 @@ export function useCopy() {
       next = "failed";
     }
     setState(next);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setState("idle"), 1800);
+    globalThis.clearTimeout(timer.current);
+    timer.current = globalThis.setTimeout(() => setState("idle"), 1800);
   }, []);
 
   return { state, copy };

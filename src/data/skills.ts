@@ -1,4 +1,4 @@
-import type { TechIconKey } from "./techIcons";
+import type { TechIconKey } from "./techIcons.ts";
 
 export type SkillLevel = "hands-on" | "familiar" | "learning";
 
@@ -43,7 +43,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "frontend",
     title: "Frontend Development",
-    description: "Building responsive, accessible, and maintainable user interfaces.",
+    description:
+      "Building responsive, accessible, and maintainable user interfaces.",
     color: "var(--c-sky)",
     watermark: { text: "UI", size: 190 },
     skills: [
@@ -60,7 +61,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
     title: "Backend Development",
-    description: "Developing server-side applications, APIs, and application logic.",
+    description:
+      "Developing server-side applications, APIs, and application logic.",
     color: "var(--accent)",
     watermark: { text: "API", size: 150 },
     skills: [
@@ -89,7 +91,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "tools",
     title: "Tools & Platforms",
-    description: "Managing development workflows, version control, and deployment.",
+    description:
+      "Managing development workflows, version control, and deployment.",
     color: "var(--c-violet)",
     watermark: { text: "Tools", size: 100 },
     skills: [
@@ -107,7 +110,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "foundations",
     title: "Computer Science Foundations",
-    description: "Understanding the fundamental principles behind modern computing systems.",
+    description:
+      "Understanding the fundamental principles behind modern computing systems.",
     color: "var(--c-rose)",
     watermark: { text: "CS", size: 190 },
     skills: [
@@ -126,7 +130,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "ai",
     title: "AI & Emerging Technologies",
-    description: "Exploring artificial intelligence and modern intelligent systems.",
+    description:
+      "Exploring artificial intelligence and modern intelligent systems.",
     color: "var(--c-cyan)",
     watermark: { text: "AI", size: 190 },
     skills: [

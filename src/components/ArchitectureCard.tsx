@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 interface Layer {
   id: string;
@@ -17,7 +17,8 @@ const layers: Layer[] = [
     title: "Client",
     stack: "React + TypeScript",
     color: "var(--c-sky)",
-    desc: "Responsive, accessible interfaces built from typed components, with predictable state and a fast first paint.",
+    desc:
+      "Responsive, accessible interfaces built from typed components, with predictable state and a fast first paint.",
     tags: ["React", "TypeScript", "Accessibility"],
   },
   {
@@ -26,7 +27,8 @@ const layers: Layer[] = [
     title: "API",
     stack: "Node.js + Express",
     color: "var(--accent)",
-    desc: "REST endpoints with input validation, authentication and role checks on every route that needs them.",
+    desc:
+      "REST endpoints with input validation, authentication and role checks on every route that needs them.",
     tags: ["Node.js", "Express", "REST", "Auth"],
   },
   {
@@ -35,7 +37,8 @@ const layers: Layer[] = [
     title: "Database",
     stack: "PostgreSQL",
     color: "var(--c-amber)",
-    desc: "Normalised schemas, migrations and indexed queries that keep data consistent as it grows.",
+    desc:
+      "Normalised schemas, migrations and indexed queries that keep data consistent as it grows.",
     tags: ["PostgreSQL", "Schema design", "Migrations"],
   },
 ];
@@ -53,12 +56,16 @@ export function ArchitectureCard() {
 
   useEffect(() => {
     if (!auto) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => {
+    if (globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const t = globalThis.setInterval(() => {
       if (paused.current) return;
-      setActive((cur) => layers[(layers.findIndex((l) => l.id === cur) + 1) % layers.length].id);
+      setActive((cur) =>
+        layers[(layers.findIndex((l) => l.id === cur) + 1) % layers.length].id
+      );
     }, AUTO_MS);
-    return () => window.clearInterval(t);
+    return () => globalThis.clearInterval(t);
   }, [auto]);
 
   const cur = layers.find((l) => l.id === active) ?? layers[1];
@@ -78,10 +85,16 @@ export function ArchitectureCard() {
             <span className="h-2.5 w-2.5 rounded-full bg-line" />
             <span className="h-2.5 w-2.5 rounded-full bg-line" />
           </span>
-          <span className="truncate font-mono text-xs text-muted">how-i-build.svg</span>
+          <span className="truncate font-mono text-xs text-muted">
+            how-i-build.svg
+          </span>
         </div>
         <span className="flex items-center gap-2 font-mono text-xs text-accent">
-          <span className="pulse-dot h-[7px] w-[7px] rounded-full bg-accent" aria-hidden="true" /> full stack
+          <span
+            className="pulse-dot h-[7px] w-[7px] rounded-full bg-accent"
+            aria-hidden="true"
+          />{" "}
+          full stack
         </span>
       </div>
 
@@ -92,7 +105,13 @@ export function ArchitectureCard() {
               <div className="flex h-10 justify-center" aria-hidden="true">
                 <div className="relative h-10 w-0 border-l-2 border-dashed border-line">
                   <span className="pk-down absolute -left-[5px] h-2 w-2 rounded-full bg-accent" />
-                  <span className="pk-up absolute -left-[5px] h-2 w-2 rounded-full" style={{ background: "var(--c-sky)", animationDelay: "1.2s" }} />
+                  <span
+                    className="pk-up absolute -left-[5px] h-2 w-2 rounded-full"
+                    style={{
+                      background: "var(--c-sky)",
+                      animationDelay: "1.2s",
+                    }}
+                  />
                 </div>
               </div>
             )}
@@ -108,8 +127,12 @@ export function ArchitectureCard() {
             >
               <span className="layer-badge">{l.num}</span>
               <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-left">
-                <span className="font-display text-[1.05rem] font-bold">{l.title}</span>
-                <span className="font-mono text-[0.8rem] text-muted">{l.stack}</span>
+                <span className="font-display text-[1.05rem] font-bold">
+                  {l.title}
+                </span>
+                <span className="font-mono text-[0.8rem] text-muted">
+                  {l.stack}
+                </span>
               </span>
               <span className="layer-dot" aria-hidden="true" />
             </button>
@@ -120,20 +143,23 @@ export function ArchitectureCard() {
       <div
         key={cur.id}
         className="arch-detail mt-5 flex flex-col gap-3 rounded-xl border p-4"
-        style={
-          {
-            "--c": cur.color,
-            borderColor: "color-mix(in srgb, var(--c) 30%, var(--line))",
-            background: "color-mix(in srgb, var(--c) 5%, var(--surface))",
-          } as CSSProperties
-        }
+        style={{
+          "--c": cur.color,
+          borderColor: "color-mix(in srgb, var(--c) 30%, var(--line))",
+          background: "color-mix(in srgb, var(--c) 5%, var(--surface))",
+        } as CSSProperties}
         aria-live="polite"
       >
         <div className="flex items-center justify-between gap-3 font-mono text-[0.7rem]">
-          <span className="uppercase tracking-[0.16em]" style={{ color: "var(--c)" }}>
+          <span
+            className="uppercase tracking-[0.16em]"
+            style={{ color: "var(--c)" }}
+          >
             {cur.title} layer
           </span>
-          <span className="text-muted">{auto ? "auto-playing · tap a layer" : "tap a layer"}</span>
+          <span className="text-muted">
+            {auto ? "auto-playing · tap a layer" : "tap a layer"}
+          </span>
         </div>
         <p className="text-sm leading-relaxed text-fg/90">{cur.desc}</p>
         <ul className="flex flex-wrap gap-2">
@@ -151,7 +177,11 @@ export function ArchitectureCard() {
           request
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full" style={{ background: "var(--c-sky)" }} aria-hidden="true" />
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ background: "var(--c-sky)" }}
+            aria-hidden="true"
+          />
           response
         </span>
       </p>

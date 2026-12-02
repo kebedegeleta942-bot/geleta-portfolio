@@ -1,5 +1,5 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
-import { useReveal } from "../hooks/useReveal";
+import { useReveal } from "../hooks/useReveal.ts";
 
 interface Props {
   children: ReactNode;
@@ -8,10 +8,16 @@ interface Props {
   className?: string;
 }
 
-export function Reveal({ children, as: Tag = "div", delay = 0, className = "" }: Props) {
+export function Reveal(
+  { children, as: Tag = "div", delay = 0, className = "" }: Props,
+) {
   const ref = useReveal<HTMLElement>();
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ "--delay": `${delay}ms` } as CSSProperties}>
+    <Tag
+      ref={ref}
+      className={`reveal ${className}`}
+      style={{ "--delay": `${delay}ms` } as CSSProperties}
+    >
       {children}
     </Tag>
   );

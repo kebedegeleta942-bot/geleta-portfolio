@@ -1,16 +1,30 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ContactForm } from "../components/ContactForm";
-import { Icon } from "../components/Icon";
-import { Reveal } from "../components/Reveal";
-import { availability, contactMethods, links, type ContactMethod } from "../data/contact";
-import { useCopy } from "../hooks/useCopy";
-import { techIcons } from "../data/techIcons";
+import { ContactForm } from "../components/ContactForm.tsx";
+import { Icon } from "../components/Icon.tsx";
+import { Reveal } from "../components/Reveal.tsx";
+import {
+  availability,
+  type ContactMethod,
+  contactMethods,
+  links,
+} from "../data/contact.ts";
+import { useCopy } from "../hooks/useCopy.ts";
+import { techIcons } from "../data/techIcons.ts";
 
-function MethodIcon({ icon, size = 20 }: { icon: ContactMethod["icon"]; size?: number }) {
+function MethodIcon(
+  { icon, size = 20 }: { icon: ContactMethod["icon"]; size?: number },
+) {
   if (icon === "github-brand" || icon === "telegram-brand") {
     const d = icon === "github-brand" ? techIcons.github : techIcons.telegram;
     return (
-      <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
         <path d={d} />
       </svg>
     );
@@ -43,9 +57,21 @@ function EmailRow({ m }: { m: ContactMethod }) {
           {m.value}
         </a>
       </RowBody>
-      <button type="button" className="ct-copy" onClick={() => copy(m.value ?? "")} aria-label="Copy email address">
+      <button
+        type="button"
+        className="ct-copy"
+        onClick={() =>
+          copy(m.value ?? "")}
+        aria-label="Copy email address"
+      >
         <Icon name={state === "copied" ? "check" : "copy"} size={14} />
-        <span className="ct-copy-t" aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "Copy"}</span>
+        <span className="ct-copy-t" aria-live="polite">
+          {state === "copied"
+            ? "Copied"
+            : state === "failed"
+            ? "Couldn't copy"
+            : "Copy"}
+        </span>
       </button>
     </div>
   );
@@ -86,12 +112,17 @@ function MethodRow({ m }: { m: ContactMethod }) {
 
   return (
     <div className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-line p-3.5">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted" style={{ border: "1px dashed var(--line)" }}>
+      <span
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted"
+        style={{ border: "1px dashed var(--line)" }}
+      >
         <MethodIcon icon={m.icon} />
       </span>
       <span className="min-w-0">
         <span className="ct-label">{m.label}</span>
-        <span className="block break-words text-sm text-muted">[Add yours: {m.placeholder}]</span>
+        <span className="block break-words text-sm text-muted">
+          [Add yours: {m.placeholder}]
+        </span>
       </span>
     </div>
   );
@@ -102,13 +133,23 @@ function ResumeAction() {
   const cls = "btn btn-ghost w-full sm:w-auto";
   if (!links.cv) {
     return (
-      <span className={`${cls} cursor-not-allowed opacity-50`} role="link" aria-disabled="true" title="Add your resume link in src/data/profile.ts">
+      <span
+        className={`${cls} cursor-not-allowed opacity-50`}
+        role="link"
+        aria-disabled="true"
+        title="Add your resume link in src/data/profile.ts"
+      >
         <Icon name="file-text" size={16} /> View Resume
       </span>
     );
   }
   return (
-    <a href={links.cv} className={cls} target="_blank" rel="noopener noreferrer">
+    <a
+      href={links.cv}
+      className={cls}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <Icon name="file-text" size={16} /> View Resume
     </a>
   );
@@ -116,7 +157,11 @@ function ResumeAction() {
 
 export function Contact() {
   return (
-    <section id="contact" className="ct-section relative overflow-hidden border-t border-line py-20 md:py-28" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="ct-section relative overflow-hidden border-t border-line py-20 md:py-28"
+      aria-labelledby="contact-title"
+    >
       <div className="ct-grid" aria-hidden="true" />
       <div className="ct-glow" aria-hidden="true" />
 
@@ -134,12 +179,14 @@ export function Contact() {
             </h2>
             <div className="mt-6 max-w-[520px] space-y-3.5 text-base leading-[1.7] text-muted md:text-[1.0625rem]">
               <p>
-                I&apos;m always interested in connecting with people, exploring innovative ideas, collaborating on
-                meaningful projects, and discussing how technology can solve real-world problems.
+                I&apos;m always interested in connecting with people, exploring
+                innovative ideas, collaborating on meaningful projects, and
+                discussing how technology can solve real-world problems.
               </p>
               <p>
-                Whether you have a project in mind, an interesting opportunity, a technical question, or simply want to
-                exchange ideas, I&apos;d be happy to hear from you.
+                Whether you have a project in mind, an interesting opportunity,
+                a technical question, or simply want to exchange ideas, I&apos;d
+                be happy to hear from you.
               </p>
             </div>
 

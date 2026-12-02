@@ -1,19 +1,26 @@
 # Geleta Kebede | Developer Portfolio
 
-Welcome to my personal portfolio! I am a Computer Science and Engineering student passionate about technology, problem-solving, and building meaningful software solutions.
+Welcome to my personal portfolio! I am a Computer Science and Engineering
+student passionate about technology, problem-solving, and building meaningful
+software solutions.
 
-This portfolio showcases my technical skills, selected projects, interests, and continuous learning journey as a software developer.
+This portfolio showcases my technical skills, selected projects, interests, and
+continuous learning journey as a software developer.
 
 ## About Me
 
-I enjoy exploring different areas of software engineering, including frontend development, backend architecture, database management, and artificial intelligence.
+I enjoy exploring different areas of software engineering, including frontend
+development, backend architecture, database management, and artificial
+intelligence.
 
-I believe in learning continuously, building thoughtfully, and solving problems that matter.
+I believe in learning continuously, building thoughtfully, and solving problems
+that matter.
 
 ## Portfolio Highlights
 
 - **About Me:** My background, interests, and journey in technology.
-- **Technical Skills:** Programming languages, frameworks, tools, and computer science foundations.
+- **Technical Skills:** Programming languages, frameworks, tools, and computer
+  science foundations.
 - **Projects:** Selected academic and personal projects.
 - **Areas of Interest:** Technologies and disciplines I am exploring.
 - **Learning Journey:** Concepts and technologies I am currently studying.
@@ -76,12 +83,14 @@ public/
 The contact form validates visitor input and supports the following behavior:
 
 1. Sends form data to a configured endpoint, if available.
-2. Otherwise, opens the visitor's email application when an email address is configured.
+2. Otherwise, opens the visitor's email application when an email address is
+   configured.
 3. Displays a message when contact functionality is not configured.
 
 ## Deployment
 
-The portfolio is prepared for deployment on static hosting platforms such as Cloudflare Pages, Vercel, or Netlify.
+The portfolio is prepared for deployment on static hosting platforms such as
+Cloudflare Pages, Vercel, or Netlify.
 
 For Cloudflare Pages:
 
@@ -93,9 +102,10 @@ Live portfolio link: Coming soon.
 ## Connect With Me
 
 - **GitHub:** [kebedegeleta942-bot](https://github.com/kebedegeleta942-bot)
-- **LinkedIn:** [Geleta Kebede](https://www.linkedin.com/in/geleta-kebede-65b005352)
+- **LinkedIn:**
+  [Geleta Kebede](https://www.linkedin.com/in/geleta-kebede-65b005352)
 - **Email:** kebedegeleta942@gmail.com
 
 ---
 
-*"Learn continuously. Build thoughtfully. Solve problems that matter."*
+_"Learn continuously. Build thoughtfully. Solve problems that matter."_

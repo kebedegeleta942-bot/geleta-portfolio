@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Icon } from "./Icon";
-import type { ProjectImage } from "../data/projects";
+import { Icon } from "./Icon.tsx";
+import type { ProjectImage } from "../data/projects.ts";
 
 interface Props {
   images: ProjectImage[];
@@ -13,7 +13,9 @@ interface Props {
 }
 
 /** Full-size screenshot viewer. Native <dialog>: Esc closes, focus is trapped. Arrow keys move between images. */
-export function Lightbox({ images, index, onIndex, onClose, noun = "screenshot" }: Props) {
+export function Lightbox(
+  { images, index, onIndex, onClose, noun = "screenshot" }: Props,
+) {
   const ref = useRef<HTMLDialogElement>(null);
   const open = index !== null;
 
@@ -28,10 +30,12 @@ export function Lightbox({ images, index, onIndex, onClose, noun = "screenshot" 
     if (index === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") onIndex((index + 1) % images.length);
-      if (e.key === "ArrowLeft") onIndex((index - 1 + images.length) % images.length);
+      if (e.key === "ArrowLeft") {
+        onIndex((index - 1 + images.length) % images.length);
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    globalThis.addEventListener("keydown", onKey);
+    return () => globalThis.removeEventListener("keydown", onKey);
   }, [index, images.length, onIndex]);
 
   const img = index !== null ? images[index] : null;
@@ -47,7 +51,9 @@ export function Lightbox({ images, index, onIndex, onClose, noun = "screenshot" 
       {img && index !== null && (
         <div className="flex max-h-[calc(100vh-2rem)] flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
-            <p className="min-w-0 truncate text-sm font-medium">{img.caption ?? img.alt}</p>
+            <p className="min-w-0 truncate text-sm font-medium">
+              {img.caption ?? img.alt}
+            </p>
             <button
               type="button"
               onClick={onClose}
@@ -74,7 +80,8 @@ export function Lightbox({ images, index, onIndex, onClose, noun = "screenshot" 
             <button
               type="button"
               className="btn btn-ghost"
-              onClick={() => onIndex((index - 1 + images.length) % images.length)}
+              onClick={() =>
+                onIndex((index - 1 + images.length) % images.length)}
               aria-label={`Previous ${noun}`}
             >
               <Icon name="arrow-right" size={16} className="rotate-180" /> Prev

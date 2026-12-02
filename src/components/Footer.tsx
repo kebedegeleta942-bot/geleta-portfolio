@@ -1,6 +1,6 @@
-import { profile } from "../data/profile";
-import { navItems } from "./Navbar";
-import { SocialIcons } from "./SocialIcons";
+import { profile } from "../data/profile.ts";
+import { navItems } from "./Navbar.tsx";
+import { SocialIcons } from "./SocialIcons.tsx";
 
 export function Footer() {
   return (
@@ -15,7 +15,10 @@ export function Footer() {
           <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="text-muted transition-colors hover:text-fg">
+                <a
+                  href={`#${item.id}`}
+                  className="text-muted transition-colors hover:text-fg"
+                >
                   {item.label}
                 </a>
               </li>

@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Icon } from "./Icon";
-import { Lightbox } from "./Lightbox";
-import { statusLabels, type Project, type ProjectImage } from "../data/projects";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Icon } from "./Icon.tsx";
+import { Lightbox } from "./Lightbox.tsx";
+import {
+  type Project,
+  type ProjectImage,
+  statusLabels,
+} from "../data/projects.ts";
 
 interface Props {
   project: Project | null;
@@ -27,12 +31,17 @@ function Strip({
       <h4 className="eyebrow mb-3">
         {title} <span className="text-muted">({items.length})</span>
       </h4>
-      <div className="flex snap-x gap-3 overflow-x-auto pb-3" role="group" aria-label={title}>
+      <div
+        className="flex snap-x gap-3 overflow-x-auto pb-3"
+        role="group"
+        aria-label={title}
+      >
         {items.map((img, i) => (
           <figure key={img.src} className="shrink-0 snap-start">
             <button
               type="button"
-              onClick={() => onOpen(i)}
+              onClick={() =>
+                onOpen(i)}
               aria-label={`Enlarge: ${img.caption ?? img.alt}`}
               className="block overflow-hidden rounded-lg border border-line transition-colors hover:border-accent"
             >
@@ -46,7 +55,9 @@ function Strip({
                 className={`${tall ? "h-72" : "h-36"} w-auto max-w-none`}
               />
             </button>
-            <figcaption className="mt-1.5 w-0 min-w-full truncate text-xs text-muted">{img.caption ?? img.alt}</figcaption>
+            <figcaption className="mt-1.5 w-0 min-w-full truncate text-xs text-muted">
+              {img.caption ?? img.alt}
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -57,7 +68,9 @@ function Strip({
 /** Uses the native <dialog> element: built-in focus trapping, Escape to close, and backdrop. */
 export function ProjectModal({ project, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [viewer, setViewer] = useState<{ group: Group; index: number } | null>(null);
+  const [viewer, setViewer] = useState<{ group: Group; index: number } | null>(
+    null,
+  );
 
   useEffect(() => {
     const dialog = ref.current;
@@ -88,13 +101,22 @@ export function ProjectModal({ project, onClose }: Props) {
         onClick={(e) => e.target === ref.current && onClose()}
       >
         {project && (
-          <div className="flex max-h-[calc(100vh-3rem)] flex-col" style={{ borderTop: `4px solid ${project.color}` }}>
+          <div
+            className="flex max-h-[calc(100vh-3rem)] flex-col"
+            style={{ borderTop: `4px solid ${project.color}` }}
+          >
             <div className="flex items-start justify-between gap-4 border-b border-line p-6">
               <div>
-                <p className="font-mono text-xs" style={{ color: project.color }}>
+                <p
+                  className="font-mono text-xs"
+                  style={{ color: project.color }}
+                >
                   {statusLabels[project.status]}
                 </p>
-                <h3 id="project-modal-title" className="mt-1 font-display text-2xl font-bold">
+                <h3
+                  id="project-modal-title"
+                  className="mt-1 font-display text-2xl font-bold"
+                >
                   {project.name}
                 </h3>
               </div>
@@ -109,12 +131,36 @@ export function ProjectModal({ project, onClose }: Props) {
             </div>
 
             <div className="overflow-y-auto p-6 pt-0">
-              <Strip title="Web app (desktop)" items={desktop} onOpen={(i) => setViewer({ group: "desktop", index: i })} />
-              <Strip title="Mobile app" items={mobile} tall onOpen={(i) => setViewer({ group: "mobile", index: i })} />
+              <Strip
+                title="Web app (desktop)"
+                items={desktop}
+                onOpen={(i) => setViewer({ group: "desktop", index: i })}
+              />
+              <Strip
+                title="Mobile app"
+                items={mobile}
+                tall
+                onOpen={(i) => setViewer({ group: "mobile", index: i })}
+              />
 
-              {block("Overview", <p className="text-sm leading-relaxed text-muted">{project.summary}</p>)}
-              {block("Problem", <p className="text-sm leading-relaxed text-muted">{project.problem}</p>)}
-              {block("My contribution", <p className="text-sm leading-relaxed text-muted">{project.contribution}</p>)}
+              {block(
+                "Overview",
+                <p className="text-sm leading-relaxed text-muted">
+                  {project.summary}
+                </p>,
+              )}
+              {block(
+                "Problem",
+                <p className="text-sm leading-relaxed text-muted">
+                  {project.problem}
+                </p>,
+              )}
+              {block(
+                "My contribution",
+                <p className="text-sm leading-relaxed text-muted">
+                  {project.contribution}
+                </p>,
+              )}
 
               {project.features.length > 0 &&
                 block(
@@ -122,7 +168,11 @@ export function ProjectModal({ project, onClose }: Props) {
                   <ul className="space-y-2 text-sm text-muted">
                     {project.features.map((f) => (
                       <li key={f} className="flex gap-2">
-                        <Icon name="check" size={16} className="mt-0.5 shrink-0 text-accent" />
+                        <Icon
+                          name="check"
+                          size={16}
+                          className="mt-0.5 shrink-0 text-accent"
+                        />
                         {f}
                       </li>
                     ))}
@@ -133,9 +183,7 @@ export function ProjectModal({ project, onClose }: Props) {
                 block(
                   "Engineering decisions",
                   <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
-                    {project.engineeringNotes.map((n) => (
-                      <li key={n}>{n}</li>
-                    ))}
+                    {project.engineeringNotes.map((n) => <li key={n}>{n}</li>)}
                   </ul>,
                 )}
 
@@ -150,21 +198,40 @@ export function ProjectModal({ project, onClose }: Props) {
                 </ul>,
               )}
 
-              {project.note && <p className="mt-6 rounded-lg bg-surface-2 p-3 text-xs text-muted">{project.note}</p>}
+              {project.note && (
+                <p className="mt-6 rounded-lg bg-surface-2 p-3 text-xs text-muted">
+                  {project.note}
+                </p>
+              )}
 
               <div className="mt-6 flex flex-wrap gap-3">
                 {project.live && (
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
                     Open live site <Icon name="arrow-up-right" size={16} />
                   </a>
                 )}
                 {project.api && (
-                  <a href={project.api} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <a
+                    href={project.api}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost"
+                  >
                     API endpoint <Icon name="arrow-up-right" size={16} />
                   </a>
                 )}
                 {project.github && (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost"
+                  >
                     <Icon name="github" size={16} /> Source code
                   </a>
                 )}

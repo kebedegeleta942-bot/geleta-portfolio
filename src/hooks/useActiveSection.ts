@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useActiveSection(sectionIds: readonly string[], offset = 120) {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? '');
+  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "");
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + offset;
-      let current = sectionIds[0] ?? '';
+      const scrollPos = globalThis.scrollY + offset;
+      let current = sectionIds[0] ?? "";
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -18,8 +18,8 @@ export function useActiveSection(sectionIds: readonly string[], offset = 120) {
     };
 
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    globalThis.addEventListener("scroll", handleScroll, { passive: true });
+    return () => globalThis.removeEventListener("scroll", handleScroll);
   }, [sectionIds, offset]);
 
   return activeId;

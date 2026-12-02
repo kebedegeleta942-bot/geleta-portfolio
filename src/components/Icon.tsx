@@ -7,7 +7,9 @@ const paths = {
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
   check: <path d="M20 6 9 17l-5-5" />,
-  download: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />,
+  download: (
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+  ),
   send: <path d="m22 2-7 20-4-9-9-4Zm0 0L11 13" />,
   alert: (
     <>
@@ -92,7 +94,9 @@ const paths = {
       <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
     </>
   ),
-  cloud: <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8 6 6 0 0 0-11.5 2A3.5 3.5 0 0 0 6 19h11.5Z" />,
+  cloud: (
+    <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8 6 6 0 0 0-11.5 2A3.5 3.5 0 0 0 6 19h11.5Z" />
+  ),
   branch: (
     <>
       <circle cx="6" cy="5" r="2" />

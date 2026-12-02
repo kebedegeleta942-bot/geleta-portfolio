@@ -1,5 +1,5 @@
-import { Icon } from "./Icon";
-import type { Theme } from "../hooks/useTheme";
+import { Icon } from "./Icon.tsx";
+import type { Theme } from "../hooks/useTheme.ts";
 
 interface Props {
   theme: Theme;

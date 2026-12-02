@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Icon } from "./Icon";
-import { ThemeToggle } from "./ThemeToggle";
-import { resumeViewUrl } from "../data/contact";
-import { profile } from "../data/profile";
-import { useActiveSection } from "../hooks/useActiveSection";
-import type { Theme } from "../hooks/useTheme";
+import { Icon } from "./Icon.tsx";
+import { ThemeToggle } from "./ThemeToggle.tsx";
+import { resumeViewUrl } from "../data/contact.ts";
+import { profile } from "../data/profile.ts";
+import { useActiveSection } from "../hooks/useActiveSection.ts";
+import type { Theme } from "../hooks/useTheme.ts";
 
 export const navItems = [
   { id: "home", label: "Home" },
@@ -16,7 +16,11 @@ export const navItems = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-const sectionIds = [...navItems.map((n) => n.id), "approach", "learning"] as const;
+const sectionIds = [
+  ...navItems.map((n) => n.id),
+  "approach",
+  "learning",
+] as const;
 
 interface Props {
   theme: Theme;
@@ -29,17 +33,17 @@ export function Navbar({ theme, onToggleTheme }: Props) {
   const active = useActiveSection(sectionIds);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(globalThis.scrollY > 8);
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    globalThis.addEventListener("scroll", onScroll, { passive: true });
+    return () => globalThis.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    globalThis.addEventListener("keydown", onKey);
+    return () => globalThis.removeEventListener("keydown", onKey);
   }, [open]);
 
   const linkClass = (id: string) =>
@@ -50,14 +54,26 @@ export function Navbar({ theme, onToggleTheme }: Props) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors ${
-        scrolled || open ? "border-line bg-bg/90 backdrop-blur" : "border-transparent"
+        scrolled || open
+          ? "border-line bg-bg/90 backdrop-blur"
+          : "border-transparent"
       }`}
     >
-      <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
-        <a href="#home" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-bold tracking-tight">
+      <nav
+        className="container-page flex h-16 items-center justify-between"
+        aria-label="Primary"
+      >
+        <a
+          href="#home"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-bold tracking-tight"
+        >
           <span
             className="flex h-9 w-9 items-center justify-center rounded-xl font-mono text-sm font-bold"
-            style={{ background: "linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, black))", color: "var(--accent-ink)" }}
+            style={{
+              background:
+                "linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, black))",
+              color: "var(--accent-ink)",
+            }}
             aria-hidden="true"
           >
             {profile.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
@@ -81,7 +97,12 @@ export function Navbar({ theme, onToggleTheme }: Props) {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <a href={resumeViewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost whitespace-nowrap">
+            <a
+              href={resumeViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost whitespace-nowrap"
+            >
               <Icon name="file-text" size={16} /> View Resume
             </a>
           </span>
@@ -107,7 +128,9 @@ export function Navbar({ theme, onToggleTheme }: Props) {
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className={`block py-3 text-base font-medium ${active === item.id ? "text-accent" : "text-fg"}`}
+                  className={`block py-3 text-base font-medium ${
+                    active === item.id ? "text-accent" : "text-fg"
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -119,7 +142,8 @@ export function Navbar({ theme, onToggleTheme }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost w-full"
-                onClick={() => setOpen(false)}
+                onClick={() =>
+                  setOpen(false)}
               >
                 <Icon name="file-text" size={16} /> View Resume
               </a>

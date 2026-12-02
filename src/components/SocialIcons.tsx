@@ -1,5 +1,5 @@
-import { Icon, type IconName } from "./Icon";
-import { socialLinks } from "../data/socialLinks";
+import { Icon, type IconName } from "./Icon.tsx";
+import { socialLinks } from "../data/socialLinks.ts";
 
 const iconFor: Record<string, IconName> = {
   email: "mail",
@@ -13,7 +13,10 @@ export function SocialIcons({ className = "" }: { className?: string }) {
   const live = socialLinks.filter((l) => l.href);
   if (live.length === 0) return null;
   return (
-    <ul className={`flex items-center gap-2 ${className}`} aria-label="Social links">
+    <ul
+      className={`flex items-center gap-2 ${className}`}
+      aria-label="Social links"
+    >
       {live.map((l) => (
         <li key={l.key}>
           <a

@@ -1,7 +1,7 @@
-import { oromiaImages } from "./oromiaImages";
-import { ethioImages } from "./ethioImages";
-import { hubImages } from "./hubImages";
-import { adamaImages } from "./adamaImages";
+import { oromiaImages } from "./oromiaImages.ts";
+import { ethioImages } from "./ethioImages.ts";
+import { hubImages } from "./hubImages.ts";
+import { adamaImages } from "./adamaImages.ts";
 
 export type ProjectStatus = "deployed" | "concept" | "in-progress";
 
@@ -89,7 +89,15 @@ export const projects: Project[] = [
       "Designed for low-end phones and weak connections, including an in-app reader that can work offline.",
       "Authentication uses refresh-token rotation with reuse detection and server-side role checks.",
     ],
-    tech: ["React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Cloudflare", "Render"],
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Cloudflare",
+      "Render",
+    ],
     techLabel: "Technologies",
     status: "deployed",
     cover: "learnsphere",
@@ -97,8 +105,9 @@ export const projects: Project[] = [
     watermark: { text: "Learn", size: 110 },
     github: null,
     live: "https://oromia-learnsphere.pages.dev/",
-    api:null,
-    note: "The API runs on a free hosting tier, so the first request after a quiet period can be slow.",
+    api: null,
+    note:
+      "The API runs on a free hosting tier, so the first request after a quiet period can be slow.",
     images: oromiaImages,
   },
   {
@@ -109,7 +118,8 @@ export const projects: Project[] = [
     problem:
       "Quality learning support for technical subjects is hard to access. Students need help simplifying complex concepts, getting unstuck on code, and preparing for exams.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "Designed and developed an AI-powered academic and career assistant for Ethiopian CSE students, integrating AI capabilities to support technical learning, programming, exam preparation, career guidance, and professional development.",
+    contribution:
+      "Designed and developed an AI-powered academic and career assistant for Ethiopian CSE students, integrating AI capabilities to support technical learning, programming, exam preparation, career guidance, and professional development.",
     // These are the project's stated goals, not confirmed shipped features.
     features: [
       "Simplifies complex technical concepts",
@@ -144,7 +154,8 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "The screenshots showcase the platform's interface and key features using sample data.",
+    note:
+      "The screenshots showcase the platform's interface and key features using sample data.",
     images: ethioImages,
   },
   {
@@ -155,7 +166,8 @@ export const projects: Project[] = [
     problem:
       "Finding reliable service providers is often difficult due to fragmented information, limited trust, and the lack of a centralized platform for connecting customers with professionals.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "Designed and developed the platform concept, focusing on service discovery, provider profiles, customer connections, booking workflows, and a user-friendly interface.",
+    contribution:
+      "Designed and developed the platform concept, focusing on service discovery, provider profiles, customer connections, booking workflows, and a user-friendly interface.",
     // Taken from the project description. Confirm each one is implemented before publishing.
     features: [
       "Service discovery and provider comparison",
@@ -188,7 +200,8 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "The screenshots showcase the platform's interface and key features using sample data.",
+    note:
+      "The screenshots showcase the platform's interface and key features using sample data.",
     images: hubImages,
   },
   {
@@ -199,7 +212,8 @@ export const projects: Project[] = [
     problem:
       "SME registration, business inspections, and monitoring, along with youth employment records, require a centralized digital system to improve data management, coordination, and administrative oversight.",
     // PLACEHOLDER: replace with what you personally designed or built.
-    contribution: "Designed and developed the platform's frontend and backend, built REST APIs, designed database structures, and implemented role-based access control to support different city service workflows.",
+    contribution:
+      "Designed and developed the platform's frontend and backend, built REST APIs, designed database structures, and implemented role-based access control to support different city service workflows.",
     features: [],
     engineeringNotes: [],
     // Intended architecture. Remove anything you did not actually use before publishing.
@@ -221,7 +235,8 @@ export const projects: Project[] = [
     github: null,
     live: null,
     api: null,
-    note: "Developed a functional system with integrated frontend, backend, database management, and role-based access control.",
+    note:
+      "Developed a functional system with integrated frontend, backend, database management, and role-based access control.",
     images: adamaImages,
   },
 ];

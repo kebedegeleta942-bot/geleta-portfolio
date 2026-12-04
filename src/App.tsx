@@ -1,15 +1,16 @@
-import { Footer } from "./components/Footer.tsx";
-import { Navbar } from "./components/Navbar.tsx";
-import { About } from "./sections/About.tsx";
-import { Certifications } from "./sections/Certifications.tsx";
-import { Contact } from "./sections/Contact.tsx";
-import { Hero } from "./sections/Hero.tsx";
-import { Interests } from "./sections/Interests.tsx";
-import { Learning } from "./sections/Learning.tsx";
-import { Philosophy } from "./sections/Philosophy.tsx";
-import { Projects } from "./sections/Projects.tsx";
-import { Skills } from "./sections/Skills.tsx";
-import { useTheme } from "./hooks/useTheme.ts";
+import { Footer } from "./components/Footer";
+import { Navbar } from "./components/Navbar";
+import { About } from "./sections/About";
+import { Certifications } from "./sections/Certifications";
+import { Contact } from "./sections/Contact";
+import { Education } from "./sections/Education";
+import { Hero } from "./sections/Hero";
+import { Interests } from "./sections/Interests";
+import { Learning } from "./sections/Learning";
+import { Philosophy } from "./sections/Philosophy";
+import { Projects } from "./sections/Projects";
+import { Skills } from "./sections/Skills";
+import { useTheme } from "./hooks/useTheme";
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -25,6 +26,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
+        <Education />
         <Skills />
         <Projects />
         <Interests />

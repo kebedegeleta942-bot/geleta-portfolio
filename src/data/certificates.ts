@@ -31,29 +31,25 @@ export const certificates: Certificate[] = [
     color: "var(--c-sky)",
     watermark: { text: "Android", size: 76 },
   },
-  {
-    id: "data-analysis-fundamentals",
-    title: "Data Analysis Fundamentals",
+    {
+    id: "data-science-fundamentals",
+    title: "Data Science Fundamentals",
     issuer: "Udacity",
-    description:
-      "The core steps of working with data: cleaning it, exploring it and drawing clear conclusions from it.",
-    image: "/certificates/data-analysis-fundamentals.png",
-    proofUrl:
-      "https://www.udacity.com/certificate/e/e197bcde-3bc2-11f0-a975-db82fbd8a701",
+    description: "The foundations of data science: working with data, analysing it and communicating what it shows.",
+    image: "/certificates/data-science-fundamentals.png",
+    proofUrl: "https://drive.google.com/file/d/1y-eTEID5-CEDcNekP3g1I1rvXlrThsHx/view?usp=drive_link",
     color: "var(--c-cyan)",
     watermark: { text: "Data", size: 104 },
   },
-  {
-    id: "javascript",
-    title: "JavaScript",
-    issuer: "freeCodeCamp",
-    description:
-      "Core JavaScript concepts and problem solving, built up through hands-on coding challenges and projects.",
-    image: "/certificates/javascript.png",
-    proofUrl:
-      "https://drive.google.com/file/d/1LQ1UR3F96814-7_k3vOW8kiSiYTHe-Rd/view?usp=drive_link",
+    {
+    id: "governance-risk-compliance",
+    title: "Governance, Risk, Compliance, and Data Privacy",
+    issuer: "IBM SkillsBuild",
+    description: "How organisations manage governance, risk and compliance, and how they protect personal data and privacy.",
+    image: "/certificates/governance-risk-compliance.png",
+    proofUrl: "https://drive.google.com/file/d/1vX5xt8hbXWKktcy5JcPoq36db65ZFrFV/view?usp=drive_link",
     color: "var(--c-amber)",
-    watermark: { text: "JS", size: 150 },
+    watermark: { text: "GRC", size: 120 },
   },
   {
     id: "responsive-web-design",

@@ -1661,3 +1661,13 @@ textarea.ct-field { min-height: 130px; resize: vertical; line-height: 1.6; }
 .mc-wrap.is-pinned .cr-spot, .mc-wrap.is-pinned .cr-edge { opacity: 0.8; }
 .mc-wrap.is-pinned .cr-wm { transform: translate(-8px, -6px) scale(1.04); color: color-mix(in srgb, var(--c) 12%, transparent); -webkit-text-stroke-color: color-mix(in srgb, var(--c) 40%, transparent); }
 @media (prefers-reduced-motion: reduce) { .mc-icon, .mc-pin, .mc-pin i { transition: none; } }
+
+/* pull-quote highlight on the Education cards */
+.ed-quote {
+  position: relative; margin: 0; padding: 18px 20px 18px 24px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--c) 16%, transparent), color-mix(in srgb, var(--c) 4%, transparent));
+  border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+}
+.ed-quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 30%, transparent)); box-shadow: 0 0 16px var(--c); }
+.ed-quote-mark { position: absolute; right: 14px; top: -14px; font-family: var(--font-display); font-size: 6.5rem; line-height: 1; font-weight: 800; color: var(--c); opacity: 0.18; pointer-events: none; }
+.ed-quote p { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; font-style: italic; line-height: 1.5; letter-spacing: -0.005em; color: var(--fg); }

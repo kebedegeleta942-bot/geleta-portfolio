@@ -166,6 +166,16 @@ function StageCard({ stage, index, total }: { stage: EduStage; index: number; to
 
               <p className="text-[0.95rem] leading-[1.7] text-muted">{stage.summary}</p>
 
+              {stage.quote && (
+                <blockquote className="ed-quote">
+                  <span className="ed-quote-mark" aria-hidden="true">
+                    &ldquo;
+                  </span>
+                  <p>{stage.quote}</p>
+                </blockquote>
+              )}
+
+              {stage.highlights.length > 0 && (
               <ul className="flex flex-wrap gap-2.5">
                 {stage.highlights.map((h) => (
                   <li key={h.label} className={`ed-chip${isPlaceholder(h.value) ? " ph" : ""}`}>
@@ -174,6 +184,7 @@ function StageCard({ stage, index, total }: { stage: EduStage; index: number; to
                   </li>
                 ))}
               </ul>
+              )}
 
               <div>
                 <button type="button" className="cr-proof ed-more" aria-expanded={open} aria-controls={storyId} onClick={() => setOpen((o) => !o)}>

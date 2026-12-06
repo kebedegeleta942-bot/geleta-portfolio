@@ -175,9 +175,9 @@ export const education: EduStage[] = [
       "I see myself not simply as a student preparing to graduate, but as an aspiring engineer who is still learning, building, experimenting, and discovering what is possible. My journey is far from over; in many ways, this is where the most exciting part begins.",
     ],
     highlights: [
-      { label: "Department", value: "Computer Science and Engineering" },
+      { label: "Department", value: "Computer Science and Engineering(CSE)" },
       { label: "Current level", value: "4th year" },
-      { label: "Expected graduation", value: "2020 E.C." },
+      { label: "Expected graduation", value: "2028 G.C." },
     ],
     images: [
       {

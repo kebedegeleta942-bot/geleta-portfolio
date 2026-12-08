@@ -213,7 +213,7 @@ export const projects: Project[] = [
       "SME registration, business inspections, and monitoring, along with youth employment records, require a centralized digital system to improve data management, coordination, and administrative oversight.",
     // PLACEHOLDER: replace with what you personally designed or built.
     contribution:
-      "Designed and developed the platform's frontend and backend, built REST APIs, designed database structures, and implemented role-based access control to support different city service workflows.",
+      "Front-End Designer & Developer:I have designed and developed the platform's user interface, creating responsive, user-friendly layouts and interactive components. Focused on delivering an intuitive user experience, consistent visual design, and seamless navigation across devices.",
     features: [],
     engineeringNotes: [],
     // Intended architecture. Remove anything you did not actually use before publishing.

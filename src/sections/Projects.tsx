@@ -3,7 +3,16 @@ import { ProjectCard } from "../components/ProjectCard";
 import { ProjectModal } from "../components/ProjectModal";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
-import { projects, type Project } from "../data/projects";
+import { ethioInnovateProject } from "../data/ethioInnovate";
+import { projects as baseProjects, type Project } from "../data/projects";
+
+// EthioInnovate is added here, so it shows even if it is not listed in projects.ts (and is never shown twice).
+const withInnovate: Project[] = baseProjects.some((p) => p.id === ethioInnovateProject.id) ? baseProjects : [...baseProjects, ethioInnovateProject];
+
+// Display order. Any project not listed here keeps its place after these.
+const ORDER = ["oromia-learnsphere", "adama-city-digital-platform", "ethio-servicehub", "ethioinnovate", "ethio-cse-ai"];
+const rank = (id: string) => (ORDER.indexOf(id) === -1 ? ORDER.length : ORDER.indexOf(id));
+const projects: Project[] = [...withInnovate].sort((a, b) => rank(a.id) - rank(b.id));
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);

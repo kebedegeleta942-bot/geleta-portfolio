@@ -81,7 +81,7 @@ export function ProjectCard({ project, index, onOpen }: Props) {
             <div className="flex items-center justify-between gap-3">
               <p className="pj-pill">
                 <i className={status === "deployed" ? "live" : status === "concept" ? "hollow dashed" : "hollow"} aria-hidden="true" />
-                {statusLabels[status]}
+                {(project as { statusLabel?: string }).statusLabel ?? statusLabels[status]}
               </p>
               <span className="pj-num" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}

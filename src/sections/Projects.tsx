@@ -4,15 +4,17 @@ import { ProjectModal } from "../components/ProjectModal";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { ethioInnovateProject } from "../data/ethioInnovate";
+import { routeIQProject } from "../data/routeIQ";
 import { projects as baseProjects, type Project } from "../data/projects";
 
-// EthioInnovate is added here, so it shows even if it is not listed in projects.ts (and is never shown twice).
-const withInnovate: Project[] = baseProjects.some((p) => p.id === ethioInnovateProject.id) ? baseProjects : [...baseProjects, ethioInnovateProject];
+// EthioInnovate and RouteIQ are added here, so they show even if they are not listed in projects.ts (and are never shown twice).
+const extras: Project[] = [routeIQProject, ethioInnovateProject];
+const withExtras: Project[] = [...baseProjects, ...extras.filter((x) => !baseProjects.some((p) => p.id === x.id))];
 
 // Display order. Any project not listed here keeps its place after these.
-const ORDER = ["oromia-learnsphere", "adama-city-digital-platform", "ethio-servicehub", "ethioinnovate", "ethio-cse-ai"];
+const ORDER = ["routeiq", "oromia-learnsphere", "adama-city-digital-platform", "ethio-servicehub", "ethioinnovate", "ethio-cse-ai"];
 const rank = (id: string) => (ORDER.indexOf(id) === -1 ? ORDER.length : ORDER.indexOf(id));
-const projects: Project[] = [...withInnovate].sort((a, b) => rank(a.id) - rank(b.id));
+const projects: Project[] = [...withExtras].sort((x, y) => rank(x.id) - rank(y.id));
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);

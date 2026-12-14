@@ -11,10 +11,23 @@ import { projects as baseProjects, type Project } from "../data/projects";
 const extras: Project[] = [routeIQProject, ethioInnovateProject];
 const withExtras: Project[] = [...baseProjects, ...extras.filter((x) => !baseProjects.some((p) => p.id === x.id))];
 
+// Status overrides, so projects.ts does not need editing. Same label and look as RouteIQ.
+const FRONT_END_DONE = ["adama-city-digital-platform"];
+const withStatus: Project[] = withExtras.map((p) =>
+  FRONT_END_DONE.includes(p.id)
+    ? ({
+        ...p,
+        status: "in-progress",
+        statusLabel: "Developed (front end)",
+        note: "A front-end build. The screens use sample data and the figures in them are placeholders, not real statistics; they are not connected to a live back end.",
+      } as Project)
+    : p,
+);
+
 // Display order. Any project not listed here keeps its place after these.
 const ORDER = ["routeiq", "oromia-learnsphere", "adama-city-digital-platform", "ethio-servicehub", "ethioinnovate", "ethio-cse-ai"];
 const rank = (id: string) => (ORDER.indexOf(id) === -1 ? ORDER.length : ORDER.indexOf(id));
-const projects: Project[] = [...withExtras].sort((x, y) => rank(x.id) - rank(y.id));
+const projects: Project[] = [...withStatus].sort((x, y) => rank(x.id) - rank(y.id));
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
